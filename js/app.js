@@ -364,6 +364,25 @@ function qFix(root) {
 function qStrip(t) { return String(t || '').replace(/\s*\[\[img:[^\]]+\]\]/g, ''); }
 try { new MutationObserver(function () { qFix(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 var SIMS = {
+  friedmann: function (el) {
+    var S = [
+      ['1 Pre-industrial', 'ก่อนอุตสาหกรรม', [[40, 8], [110, 8], [180, 8], [250, 8], [320, 8]], [], 'ชุมชนเล็กขนาดใกล้เคียงกัน เศรษฐกิจท้องถิ่น ต่างคนต่างอยู่'],
+      ['2 Transition', 'ช่วงเปลี่ยนผ่าน', [[40, 7], [110, 7], [180, 22], [250, 7], [320, 7]], [[40, 180], [110, 180], [250, 180], [320, 180]], 'เกิด<b>พื้นที่แกน (core)</b> หนึ่งแห่ง ดึงทุน แรงงาน วัตถุดิบจาก<b>ชายขอบ (periphery)</b> ช่องว่างเพิ่มขึ้น'],
+      ['3 Industrial', 'อุตสาหกรรม', [[40, 14], [110, 8], [180, 24], [250, 8], [320, 14]], [[110, 180], [250, 180], [180, 40], [180, 320]], 'แกนแออัด ที่ดินและต้นทุนสูง ทุนกระจายออก เกิด<b>แกนรอง</b> ในพื้นที่รอบนอก (เช่น ย้ายไปลงทุนชานเมือง)'],
+      ['4 Post-industrial', 'หลังอุตสาหกรรม', [[40, 16], [110, 13], [180, 24], [250, 13], [320, 16]], [[40, 110], [110, 180], [180, 250], [250, 320]], 'พื้นที่ต่าง ๆ เชื่อมโยงเป็นระบบเดียว การไหลเวียนของทรัพยากรทั่วถึง ความเหลื่อมล้ำลดลง']
+    ];
+    var k = 0;
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>พื้นที่แกนและชายขอบ 4 ขั้น (ภาพที่ 4.4)</h3><div class="o"></div>';
+    var f = function () {
+      var st = S[k], svg = '<svg viewBox="0 0 360 90" style="width:100%;background:#f8fafc;border:1px solid var(--line);border-radius:12px"><defs><marker id="fa" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#64748b"/></marker></defs><line x1="10" y1="45" x2="350" y2="45" stroke="#94a3b8" stroke-dasharray="4 3"/>';
+      st[3].forEach(function (a) { var y = a[0] < a[1] ? 30 : 60; svg += '<path d="M' + a[0] + ' 45 Q' + ((a[0] + a[1]) / 2) + ' ' + y + ' ' + a[1] + ' 45" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#fa)"/>'; });
+      st[2].forEach(function (c) { svg += '<circle cx="' + c[0] + '" cy="45" r="' + c[1] + '" fill="' + (c[1] >= 20 ? '#2563eb' : c[1] >= 13 ? '#60a5fa' : '#cbd5e1') + '" stroke="#1e3a8a"/>'; });
+      svg += '</svg>';
+      $('.o', el).innerHTML = '<div class="chips">' + S.map(function (x, i) { return '<button class="btn btn-sm btn-ghost' + (i === k ? ' on' : '') + '" data-k="' + i + '">' + x[0] + '</button>'; }).join(' ') + '</div>' + svg + '<div class="w"><b>ขั้น ' + st[0] + ' — ' + st[1] + '</b><div>' + st[2 + 2] + '</div></div><div class="small muted">ระดับโลก: ประเทศพัฒนาแล้ว = แกน • ประเทศกำลังพัฒนา = ชายขอบ (ภาพที่ 4.5) • ตำรา น.162–164</div>';
+      $$('[data-k]', el).forEach(function (b) { b.onclick = function () { k = +b.dataset.k; f(); }; });
+    };
+    f();
+  },
   shrink: function (el) {
     var E = [['1500–1840', '🐎⛵ รถเทียมม้าและเรือใบ', 10], ['1850–1930', '🚂🚢 รถจักรไอน้ำ (65) และเรือกลไฟ (36)', 36], ['1950s', '🛩️ เครื่องบินใบพัด', 350], ['1960s–', '✈️ เครื่องบินเจ็ต', 550]];
     el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>โลกเล็กลงเพราะเทคโนโลยีการขนส่ง</h3><label>🕰️ ยุค <b class="be"></b><input type="range" class="re" min="0" max="3" value="0"></label><div class="o"></div>';
