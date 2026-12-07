@@ -364,6 +364,24 @@ function qFix(root) {
 function qStrip(t) { return String(t || '').replace(/\s*\[\[img:[^\]]+\]\]/g, ''); }
 try { new MutationObserver(function () { qFix(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 var SIMS = {
+  butler: function (el) {
+    var S = [
+      ['exploration', 'ขั้นบุกเบิก', 'นักท่องเที่ยวน้อย เข้าถึงยาก ต้องผจญภัย ใกล้ชิดธรรมชาติ ยังไม่เห็นผลกระทบ', '🎒 นักผจญภัย/นักเดินทางอิสระ', 'ทางเดินดิน ยังไม่มีที่พัก'],
+      ['involvement', 'ขั้นชุมชนมีส่วนร่วม', 'แหล่งเริ่มเป็นที่รู้จัก ชุมชนเริ่มปรับปรุงสิ่งอำนวยความสะดวกและบริการ', '🏡 นักท่องเที่ยวกลุ่มเล็ก', 'โฮมสเตย์ ร้านค้าของชาวบ้าน'],
+      ['development', 'ขั้นการพัฒนา', 'ลงทุนโครงสร้างพื้นฐาน ที่พัก ร้านอาหาร ธุรกิจภายนอกขนาดใหญ่เข้ามา ชุมชนลดบทบาท', '🚌 แพ็กเกจทัวร์', 'ถนนลาดยาง ไฟฟ้า รีสอร์ตของนักลงทุนภายนอก'],
+      ['consolidation', 'ขั้นอยู่ตัว/ติดตลาด', 'ท่องเที่ยวเป็นเศรษฐกิจหลัก ตลาดและโฆษณามาก โรงแรม สวนสนุก แต่อัตราเติบโตชะลอ', '👨‍👩‍👧 ครอบครัว นักท่องเที่ยวกลุ่มใหญ่', 'โรงแรม สระว่ายน้ำ สวนสนุก'],
+      ['stagnation', 'ขั้นอิ่มตัว', 'นักท่องเที่ยวเกินขีดความสามารถรองรับ ความนิยมลด ชุมชนต่อต้านการลงทุนที่ทำลายสิ่งแวดล้อม', '🧳 ทัวร์ราคาถูก (นักผจญภัยไม่มา)', 'ป้ายประท้วงเสียงรบกวน ขยะ รถติด'],
+      ['decline / rejuvenation', 'ขั้นเสื่อมความนิยมหรือฟื้นตัว', 'เสื่อม: โรงแรมกลายเป็นคอนโด/สำนักงาน • ฟื้นตัว: ปรับภูมิทัศน์ จัดระเบียบ ฟื้นฟูธรรมชาติ หรือเปลี่ยนจุดขาย', '🔄 ตลาดใหม่', 'ปิดอ่าวฟื้นฟู สร้างจุดขายใหม่']
+    ];
+    var X = [40, 90, 140, 190, 240, 290], Y = [150, 135, 100, 62, 40, 38];
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>วงจรชีวิตแหล่งท่องเที่ยวของ Butler (1980)</h3><label>⏳ เวลา <b class="bs"></b><input type="range" class="rs" min="0" max="5" value="0"></label><div class="o"></div>';
+    var f = function () {
+      var k = +$('.rs', el).value, s = S[k]; $('.bs', el).textContent = (k + 1) + '/6';
+      var svg = '<svg viewBox="0 0 340 175" style="width:100%;background:#f8fafc;border:1px solid var(--line);border-radius:12px"><line x1="25" y1="160" x2="330" y2="160" stroke="#64748b"/><line x1="25" y1="160" x2="25" y2="10" stroke="#64748b"/><text x="300" y="172" font-size="9">เวลา</text><text x="28" y="14" font-size="9">จำนวนนักท่องเที่ยว</text><path d="M30 155 C 100 150, 150 90, 200 52 S 260 36, 290 38" fill="none" stroke="#0f766e" stroke-width="2.5"/><path d="M290 38 Q 310 30 325 18" fill="none" stroke="#16a34a" stroke-dasharray="4 3"/><path d="M290 38 Q 310 50 325 72" fill="none" stroke="#dc2626" stroke-dasharray="4 3"/>' + X.map(function (x, i) { return '<circle cx="' + x + '" cy="' + Y[i] + '" r="' + (i === k ? 8 : 4) + '" fill="' + (i === k ? '#ea580c' : '#94a3b8') + '"/>'; }).join('') + '</svg>';
+      $('.o', el).innerHTML = svg + '<div class="w"><b>' + s[0] + ' — ' + s[1] + '</b><div>' + s[2] + '</div><div>ใครมา: ' + s[3] + '</div><div>สิ่งที่เห็น: ' + s[4] + '</div></div><div class="small muted">ตำรา น.239–240 • ข้อสอบชอบถาม: ผู้สูงอายุไม่ไปขั้นบุกเบิก • นักผจญภัยไม่ไปขั้นอิ่มตัว • หลังโอลิมปิก = เสื่อม/ฟื้นตัว</div>';
+    };
+    $('.rs', el).oninput = f; f();
+  },
   uhi: function (el) {
     var Z = ['ชนบท', 'ชานเมือง', 'ที่อยู่อาศัย', 'CBD', 'ที่อยู่อาศัย', 'สวน/ชานเมือง', 'ชนบท'], B = [0, 0.35, 0.65, 1, 0.65, 0.3, 0];
     el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>เกาะความร้อนเมือง (urban heat island)</h3><label>🏢 อาคาร คอนกรีต ยางมะตอย <b class="bb"></b><input type="range" class="rb" min="0" max="100" value="70"></label><label>🌳 พื้นที่สีเขียวในเมือง <b class="bg"></b><input type="range" class="rg" min="0" max="60" value="10"></label><label>🌙 ช่วงเวลา <b class="bt"></b><input type="range" class="rt" min="0" max="1" value="1"></label><label>💨 ลม <b class="bw"></b><input type="range" class="rw" min="0" max="2" value="0"></label><div class="o"></div>';
