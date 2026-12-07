@@ -364,6 +364,30 @@ function qFix(root) {
 function qStrip(t) { return String(t || '').replace(/\s*\[\[img:[^\]]+\]\]/g, ''); }
 try { new MutationObserver(function () { qFix(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 var SIMS = {
+  urbmodel: function (el) {
+    var Z = [['1 CBD', '#dc2626'], ['2 ค้าส่ง/อุตสาหกรรมเบา (zone in transition)', '#f59e0b'], ['3 ที่อยู่อาศัยชนชั้นล่าง', '#fde68a'], ['4 ที่อยู่อาศัยชนชั้นกลาง', '#86efac'], ['5 ที่อยู่อาศัยชนชั้นสูง', '#16a34a'], ['6 อุตสาหกรรมหนัก', '#64748b'], ['7 ศูนย์ธุรกิจรอบนอก', '#a855f7'], ['8 ชานเมืองที่อยู่อาศัย', '#bae6fd'], ['9 ชานเมืองอุตสาหกรรม', '#94a3b8']];
+    var M = [
+      ['Burgess 1924/1925', 'ทฤษฎีวงแหวนร่วม (Concentric)', 'สังเกตเมือง<b>ชิคาโก</b> • วงแหวน 5 วงจาก CBD • ขยายเป็นระลอกคล้ายคลื่นน้ำ • ใจกลางเข้าถึงง่ายที่สุด ราคาที่ดินสูงสุด • วงที่ 2 = <b>เขตเปลี่ยนแปลง</b>: อุตสาหกรรมเก่า บ้านเช่าราคาต่ำ • วงที่ 5 = commuter zone'],
+      ['Hoyt 1939', 'ทฤษฎีรูปเสี้ยว/ลิ่ม (Sector)', 'สังเกตเมืองสหรัฐฯ ราว <b>140 เมือง</b> • การใช้ที่ดินแผ่เป็น<b>ลิ่ม</b>ตาม<b>เส้นทางคมนาคม</b> (ถนน ทางรถไฟ) • คนรวยอยู่ห่างใจกลาง คนจนอยู่ติดอุตสาหกรรม/ขอบในของ CBD'],
+      ['Harris & Ullman 1945', 'ทฤษฎีหลายศูนย์กลาง (Multiple Nuclei)', '<b>รถยนต์</b>ทำให้เมืองมี<b>หลายศูนย์กลาง</b> • ศูนย์ต่างประเภทดึงดูดกิจกรรมต่างกัน (มหาวิทยาลัย → ร้านอาหาร ร้านหนังสือ • สนามบิน → โกดัง โรงแรม) • ที่อยู่อาศัยชั้นดีห่างอุตสาหกรรมหนัก • ศูนย์ธุรกิจรอบนอก (7)']
+    ];
+    var k = 0;
+    var c = function (i) { return Z[i - 1][1]; };
+    var svgs = [
+      function () { var s = ''; [5, 4, 3, 2, 1].forEach(function (z) { var r = [0, 18, 36, 56, 76, 96][z]; var col = [0, c(1), c(2), c(3), c(4), '#e0f2fe'][z]; s += '<circle cx="110" cy="105" r="' + r + '" fill="' + col + '" stroke="#334155"/><text x="' + (110 + r - 9) + '" y="109" font-size="11" text-anchor="middle">' + z + '</text>'; }); return s; },
+      function () { var s = '<circle cx="110" cy="105" r="96" fill="' + c(4) + '" stroke="#334155"/>'; var sec = function (a1, a2, r, z) { var p = function (a, rr) { return (110 + rr * Math.cos(a * Math.PI / 180)).toFixed(1) + ',' + (105 + rr * Math.sin(a * Math.PI / 180)).toFixed(1); }; return '<path d="M110,105 L' + p(a1, r) + ' A' + r + ',' + r + ' 0 0 1 ' + p(a2, r) + ' Z" fill="' + c(z) + '" stroke="#334155"/>'; };
+        s += sec(-20, 20, 96, 2) + sec(160, 200, 96, 2) + sec(20, 60, 70, 3) + sec(140, 160, 80, 3) + sec(200, 230, 80, 3) + sec(250, 300, 96, 5) + '<circle cx="110" cy="105" r="16" fill="' + c(1) + '" stroke="#334155"/><text x="110" y="109" font-size="11" text-anchor="middle">1</text><text x="185" y="109" font-size="11">2</text><text x="135" y="140" font-size="11">3</text><text x="105" y="35" font-size="11">5</text><text x="150" y="185" font-size="11">4</text>'; return s; },
+      function () { var b = function (x, y, w, h, z) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c(z) + '" stroke="#334155"/><text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 4) + '" font-size="11" text-anchor="middle">' + z + '</text>'; };
+        return '<rect x="14" y="10" width="192" height="190" rx="30" fill="' + c(3) + '" stroke="#334155"/>' + b(80, 60, 40, 30, 1) + b(120, 50, 40, 50, 2) + b(30, 30, 45, 60, 4) + b(150, 110, 45, 45, 5) + b(40, 110, 40, 40, 6) + b(110, 160, 30, 26, 7) + b(170, 20, 30, 26, 8) + b(20, 165, 30, 26, 9); }
+    ];
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>แบบจำลองการใช้ที่ดินเมืองอเมริกาเหนือ 3 แบบ (ภาพที่ 5.9)</h3><div class="o"></div>';
+    var f = function () {
+      var m = M[k];
+      $('.o', el).innerHTML = '<div class="chips">' + M.map(function (x, i) { return '<button class="btn btn-sm btn-ghost' + (i === k ? ' on' : '') + '" data-k="' + i + '">' + x[0] + '</button>'; }).join(' ') + '</div><svg viewBox="0 0 220 210" style="width:100%;max-width:280px;display:block;margin:6px auto">' + svgs[k]() + '</svg><div class="w"><b>' + m[1] + '</b><div>' + m[2] + '</div></div><div class="small" style="columns:2;font-size:12px">' + Z.map(function (z) { return '<div><span style="display:inline-block;width:10px;height:10px;background:' + z[1] + ';border:1px solid #334155;margin-right:4px"></span>' + z[0] + '</div>'; }).join('') + '</div><div class="small muted">ภาพเชิงแนวคิดวาดใหม่จาก Hill (2010) • ตำรา น.206–207</div>';
+      $$('[data-k]', el).forEach(function (b) { b.onclick = function () { k = +b.dataset.k; f(); }; });
+    };
+    f();
+  },
   ranksize: function (el) {
     var CH = [['Santiago', 4230], ['Concepción', 350], ['Viña del Mar', 322], ['Puente Alto', 319], ['Valparaíso', 282], ['Talcahuano', 261], ['Temuco', 239], ['Antofagasta', 237], ['San Bernardo', 206], ['Rancagua', 194]];
     var md = 0;
