@@ -364,6 +364,29 @@ function qFix(root) {
 function qStrip(t) { return String(t || '').replace(/\s*\[\[img:[^\]]+\]\]/g, ''); }
 try { new MutationObserver(function () { qFix(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 var SIMS = {
+  ranksize: function (el) {
+    var CH = [['Santiago', 4230], ['Concepción', 350], ['Viña del Mar', 322], ['Puente Alto', 319], ['Valparaíso', 282], ['Talcahuano', 261], ['Temuco', 239], ['Antofagasta', 237], ['San Bernardo', 206], ['Rancagua', 194]];
+    var md = 0;
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>กฎลำดับ-ขนาดของเมือง (Zipf) vs เอกนคร</h3><div class="chips"><button class="btn btn-sm btn-ghost on" data-m="0">🧮 กฎลำดับ-ขนาด</button> <button class="btn btn-sm btn-ghost" data-m="1">🇨🇱 ชิลี ค.ศ. 1995</button></div><label class="lp">👥 ประชากรเมืองอันดับ 1 <b class="bp"></b><input type="range" class="rp" min="1" max="20" value="12"></label><div class="o"></div>';
+    var bar = function (n, v, mx, c, t) { return '<div style="display:flex;align-items:center;gap:6px;margin:2px 0"><span style="width:96px;font-size:12px;overflow:hidden;white-space:nowrap">' + n + '</span><span style="flex:1;background:#f1f5f9;height:14px;border-radius:5px;position:relative;overflow:hidden"><span style="position:absolute;left:0;top:0;bottom:0;width:' + (v / mx * 100) + '%;background:' + c + '"></span></span><span style="width:64px;text-align:right;font-size:12px">' + t + '</span></div>'; };
+    var f = function () {
+      $$('[data-m]', el).forEach(function (b) { b.classList.toggle('on', +b.dataset.m === md); });
+      $('.lp', el).style.display = md ? 'none' : '';
+      var h = '';
+      if (!md) {
+        var P = +$('.rp', el).value; $('.bp', el).textContent = P + ' ล้านคน';
+        for (var n = 1; n <= 6; n++) h += bar('อันดับ ' + n + ' (P÷' + n + ')', P / n, P, '#2563eb', (P / n).toLocaleString(undefined, { maximumFractionDigits: 2 }) + ' ล้าน');
+        h += '<div class="w">Pₙ = P₁ ÷ n • อันดับ 2 = ครึ่งหนึ่ง • อันดับ 3 = หนึ่งในสาม • อันดับ 4 = หนึ่งในสี่<div class="small">ตัวอย่างในตำรา: 12 → 6 → 4 → 3 ล้านคน • ลองตั้ง 9 ล้าน แล้วดูอันดับ 3 (2568 ข้อ 93)</div></div>';
+      } else {
+        var P1 = CH[0][1];
+        CH.forEach(function (c, i) { h += bar((i + 1) + '. ' + c[0], c[1], P1, i ? '#16a34a' : '#dc2626', c[1].toLocaleString()) + (i ? bar('&nbsp;&nbsp;คาดตามกฎ', P1 / (i + 1), P1, '#cbd5e1', Math.round(P1 / (i + 1)).toLocaleString()) : ''); });
+        h += '<div class="w">ซันติอาโกใหญ่กว่าเมืองอันดับ 2 ราว <b>' + (P1 / CH[1][1]).toFixed(1) + ' เท่า</b> → <b>primate city (เอกนคร)</b> ไม่เป็นไปตามกฎลำดับ-ขนาด<div class="small">เมืองอันดับ 5 (วัลปาไรโซ) ตามกฎควรมี ' + Math.round(P1 / 5).toLocaleString() + ' พันคน แต่จริง 282 พันคน ต่างกันราว ' + (P1 / 5 / 282).toFixed(1) + ' เท่า</div></div>';
+      }
+      $('.o', el).innerHTML = h + '<div class="small muted">หน่วย: พันคน (ชิลี) • ข้อมูลชิลีจากกิจกรรมชวนคิดชวนทำ น.198 • Zipf (1941, 1949) • Jefferson (1939) กฎแห่งเอกนคร: เมืองอันดับ 1 ใหญ่กว่าอันดับ 2 อย่างน้อยหนึ่งเท่าตัว</div>';
+    };
+    $$('[data-m]', el).forEach(function (b) { b.onclick = function () { md = +b.dataset.m; f(); }; });
+    $('.rp', el).oninput = f; f();
+  },
   urbstage: function (el) {
     var S = [
       ['ก. urbanization', 'การทำให้เป็นเมือง', [2, 0, -1], 'ยุคปฏิวัติอุตสาหกรรม แรงงานชนบทหลั่งไหลเข้าโรงงาน ประชากร<b>กระจุกตัวใจกลางเมือง</b>'],
