@@ -246,7 +246,7 @@ function figHTML(u, id, opt) {
   return '<figure><div class="fig" ' + (opt && opt.inner ? '' : '') + '><img src="' + esc(f.src) + '" alt="' + esc(f.caption) + '" loading="lazy">' + (opt && opt.inner || '') + '<button class="zoombtn" data-zoom="' + esc(f.src) + '">🔍 ขยาย</button></div>' +
     '<figcaption><b>' + esc(f.caption) + '</b>' + (f.credit ? ' • ที่มา: ' + esc(f.credit) : '') + '</figcaption></figure>';
 }
-var EXIMG = {};
+var EXIMG = { 'TGeo 2567 ข้อ 59': 'img/exam/x2567-59.webp' };
 function exImg(src) { src = String(src || '').replace('📝 ข้อสอบจริง ', ''); var f = EXIMG[src]; return f ? '<figure><div class="fig"><img src="' + f + '" alt="ภาพประกอบข้อสอบ" loading="lazy"><button class="zoombtn" data-zoom="' + f + '">🔍 ขยาย</button></div><figcaption>ภาพประกอบจากข้อสอบต้นฉบับ ' + esc(src) + '</figcaption></figure>' : ''; }
 function W(w, p, i) {
   var u = LES ? LES.u : null, L = 'กขคง', k = p + '_' + i;
@@ -354,6 +354,59 @@ function zoom(src) {
 /* ---------------- sims ---------------- */
 function stat(l, v, c) { return '<div class="sst"><small>' + l + '</small><b style="color:' + (c || 'var(--brand)') + '">' + v + '</b></div>'; }
 var SIMS = {
+  dtm: function (el) {
+    var S = [['ช่วงที่ 1 ประชากรเพิ่มสูงคงที่ (high stationary)', 'อัตราเกิดสูง (ไม่มีการวางแผนครอบครัว สตรีสถานภาพต่ำ ต้องการแรงงานเด็ก) อัตราตายสูงแต่ไม่คงที่ (โรคติดเชื้อ ทุพโภชนาการ ทุพภิกขภัย สงคราม) ประชากรค่อนข้างคงที่ บางปีหดตัว', 'ยุโรปตะวันตกก่อนปฏิวัติอุตสาหกรรม'],
+      ['ช่วงที่ 2 ประชากรเริ่มขยายตัว (early expanding)', 'การแพทย์สมัยใหม่ทำให้อัตราตายลดลง โดยเฉพาะในเด็ก แต่อัตราเกิดยังสูง ประชากรเพิ่มอย่างรวดเร็ว', 'ประเทศด้อยพัฒนาหลายประเทศ เช่น ไนเจอร์ อัฟกานิสถาน'],
+      ['ช่วงที่ 3 ประชากรขยายตัว (late expanding)', 'อัตราเกิดลดลงอย่างรวดเร็ว (เศรษฐกิจดีขึ้น สตรีสถานภาพสูงขึ้น คุมกำเนิดแพร่หลาย) ประชากรยังขยายตัวต่อเนื่องแต่อัตราลดลง', 'ประเทศกำลังพัฒนาส่วนใหญ่'],
+      ['ช่วงที่ 4 ประชากรต่ำคงที่ (low stationary)', 'อัตราเกิดและอัตราตายต่ำเกือบคงที่ ประชากรคงที่ เศรษฐกิจดี การศึกษาสูง บริการแพทย์ดี สตรีมีงานทำมาก TFR ใกล้ 2.0', 'ประเทศพัฒนามาก เช่น ชิลี จีน (ภาพที่ 1.19) • ไทยปัจจุบัน (เฉลย 2568 ข้อ 64)'],
+      ['ช่วงที่ 5 ประชากรลด (declining)', 'อัตราเกิดต่ำกว่าอัตราตายและต่ำกว่าภาวะเจริญพันธุ์ทดแทน ประชากรลดลง ผู้สูงวัยมากกว่าวัยเด็ก', 'เยอรมนี สวีเดน (ภาพที่ 1.19) • เยอรมนีอัตราเพิ่ม −0.2%']];
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>เลื่อนดู 5 ช่วงของแบบจำลองการเปลี่ยนผ่านทางประชากร</h3><label>ช่วงที่ <b class="bs"></b><input type="range" class="rs" min="0" max="100" value="30"></label><div class="o"></div>';
+    var br = function (x) { return x < 45 ? 38 : x < 80 ? 38 - (x - 45) / 35 * 26 : x < 88 ? 12 - (x - 80) / 8 * 3 : 9 - (x - 88) / 12 * 2; };
+    var dr = function (x) { return x < 15 ? 36 + Math.sin(x) * 2 : x < 50 ? 36 - (x - 15) / 35 * 24 : x < 80 ? 12 - (x - 50) / 30 * 3 : 9 + (x - 80) / 20 * 2.5; };
+    var f = function () {
+      var x = +$('.rs', el).value, st = x < 20 ? 0 : x < 45 ? 1 : x < 70 ? 2 : x < 85 ? 3 : 4, W = 320, H = 150;
+      $('.bs', el).textContent = st + 1;
+      var pts = function (fn) { var a = []; for (var i = 0; i <= 100; i += 2) a.push((10 + i * 3).toFixed(0) + ',' + (H - 15 - fn(i) * 3).toFixed(1)); return a.join(' '); };
+      var b = br(x), d = dr(x), gap = b - d;
+      $('.o', el).innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:540px;background:#fff;border:1px solid var(--line);border-radius:12px">' +
+        [20, 45, 70, 85].map(function (v) { return '<line x1="' + (10 + v * 3) + '" y1="5" x2="' + (10 + v * 3) + '" y2="' + (H - 15) + '" stroke="#e2e8f0" stroke-dasharray="3 3"/>'; }).join('') +
+        '<polyline fill="none" stroke="#c2410c" stroke-width="2.5" points="' + pts(br) + '"/><polyline fill="none" stroke="#0e7490" stroke-width="2.5" points="' + pts(dr) + '"/>' +
+        '<line x1="' + (10 + x * 3) + '" y1="5" x2="' + (10 + x * 3) + '" y2="' + (H - 15) + '" stroke="#111" stroke-width="2"/>' +
+        '<text x="236" y="18" font-size="10" fill="#c2410c">━ อัตราเกิด</text><text x="236" y="31" font-size="10" fill="#0e7490">━ อัตราตาย</text>' +
+        [1, 2, 3, 4, 5].map(function (n, i) { return '<text x="' + (10 + [8, 32, 57, 77, 92][i] * 3) + '" y="' + (H - 3) + '" font-size="10" fill="#5b6773" text-anchor="middle">' + n + '</text>'; }).join('') + '</svg>' +
+        '<div class="w"><b>' + S[st][0] + '</b><div>' + S[st][1] + '</div><div class="small muted">ตัวอย่าง: ' + S[st][2] + '</div>' +
+        '<div style="margin-top:6px">อัตราเกิด ≈ ' + Math.round(b) + ' • อัตราตาย ≈ ' + Math.round(d) + ' ต่อพัน → ' + (gap > 15 ? '📈 เพิ่มเร็วมาก' : gap > 5 ? '↗️ เพิ่มต่อเนื่อง' : gap > -0.5 ? '⚖️ เกือบคงที่' : '📉 ลดลง') + '</div></div>' +
+        '<div class="small muted">ตำรา น.17–18 (ภาพที่ 1.18 จาก Grover 2014) — ช่องว่างระหว่างเส้นส้มกับเส้นฟ้า = อัตราเพิ่มตามธรรมชาติ • ค่าตัวเลขเป็นภาพประกอบ</div>';
+    };
+    $('.rs', el).oninput = f; f();
+  },
+  pyramid: function (el) {
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>สร้างพีระมิดประชากรของคุณเอง</h3>' +
+      '<label>👶 อัตราเกิด <b class="bb"></b> ต่อพัน<input type="range" class="rb" min="7" max="48" value="35"></label>' +
+      '<label>🧓 อายุคาดเฉลี่ย <b class="bl"></b> ปี<input type="range" class="rl" min="45" max="85" value="62"></label><div class="o"></div>';
+    var f = function () {
+      var b = +$('.rb', el).value / 1000, L = +$('.rl', el).value, k, a;
+      $('.bb', el).textContent = Math.round(b * 1000); $('.bl', el).textContent = L;
+      var s = function (age) { var inf = Math.max(0.005, (85 - L) / 40 * 0.25); return (1 - inf * (age > 0 ? 1 : 0)) / (1 + Math.exp((age - (L + 8)) / 7)); };
+      var dens = function (r) { var t = 0; for (a = 0; a < 100; a++) t += Math.exp(-r * a) * s(a + 0.5); return t; };
+      var lo = -0.06, hi = 0.08, r;
+      for (k = 0; k < 60; k++) { r = (lo + hi) / 2; if (1 / dens(r) > b) hi = r; else lo = r; }
+      var G = [], tot = 0;
+      for (k = 0; k < 17; k++) { var v = 0; for (a = k * 5; a < (k === 16 ? 100 : k * 5 + 5); a++) v += Math.exp(-r * a) * s(a + 0.5); G.push(v); tot += v; }
+      G = G.map(function (v) { return v / tot * 100; });
+      var young = G.slice(0, 3).reduce(function (x, y) { return x + y; }, 0), old = G.slice(13).reduce(function (x, y) { return x + y; }, 0), work = 100 - young - old;
+      var shape = young > 33 ? ['ขยายตัว (expansive)', 'ฐานกว้าง ยอดแคบ เด็กมาก TFR สูง อายุคาดเฉลี่ยต่ำ เช่น อัฟกานิสถาน ไนเจอร์ ซาเฮล', '#c2410c'] : G[0] < G[6] * 0.9 ? ['กิ่ว/หดตัว (constrictive)', 'ฐานกิ่วเข้า เด็กเกิดน้อยลง ผู้สูงวัยเพิ่ม เช่น อิตาลี ญี่ปุ่น ไทย ค.ศ. 2050', '#7c3aed'] : ['คงที่ (stationary)', 'สัดส่วนใกล้เคียงกันเกือบทุกกลุ่มอายุ เช่น ออสเตรเลีย', '#0e7490'];
+      var mx = Math.max.apply(null, G), W = 320, rowH = 9, H = 17 * rowH + 20, cx = W / 2, svg = '';
+      G.forEach(function (v, i) { var y = H - 18 - (i + 1) * rowH, w = v / mx * (cx - 40), fm = i >= 13 ? 1.12 : 1, m = i >= 13 ? 0.88 : 1;
+        svg += '<rect x="' + (cx - 16 - w * m).toFixed(1) + '" y="' + y + '" width="' + (w * m).toFixed(1) + '" height="' + (rowH - 1) + '" fill="#3b82f6"/><rect x="' + (cx + 16) + '" y="' + y + '" width="' + (w * fm).toFixed(1) + '" height="' + (rowH - 1) + '" fill="#f472b6"/>';
+        if (i % 3 === 0) svg += '<text x="' + cx + '" y="' + (y + rowH - 1) + '" font-size="7" text-anchor="middle" fill="#334155">' + (i === 16 ? '80+' : i * 5 + '-' + (i * 5 + 4)) + '</text>'; });
+      $('.o', el).innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:460px;background:#fff;border:1px solid var(--line);border-radius:12px"><text x="40" y="12" font-size="10" fill="#3b82f6">ชาย</text><text x="' + (W - 60) + '" y="12" font-size="10" fill="#db2777">หญิง</text>' + svg + '</svg>' +
+        '<div class="w" style="border-left:5px solid ' + shape[2] + '"><b>พีระมิดแบบ' + shape[0] + '</b><div>' + shape[1] + '</div></div>' +
+        '<div class="ssts"><div class="sst"><small>วัยเด็ก 0–14 ปี</small><b>' + young.toFixed(1) + '%</b></div><div class="sst"><small>วัยแรงงาน 15–64 ปี</small><b>' + work.toFixed(1) + '%</b></div><div class="sst"><small>ผู้สูงวัย 65+ ปี</small><b>' + old.toFixed(1) + '%</b></div><div class="sst"><small>อัตราเพิ่มตามธรรมชาติ</small><b>' + (r * 100).toFixed(1) + '%</b></div></div>' +
+        '<div class="small muted">ตำรา น.20–22: พีระมิด 3 แบบ — แกนตั้งคือช่วงอายุ 5 ปี ซีกซ้ายชาย ซีกขวาหญิง ฐาน = วัยเด็ก ยอด = ผู้สูงวัย • ตัวจำลองใช้แบบจำลองประชากรคงตัวอย่างง่าย ตัวเลขเป็นค่าประมาณ</div>';
+    };
+    $$('input', el).forEach(function (i) { i.oninput = f; i.onchange = f; }); f();
+  },
   popgrow: function (el) {
     el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>เพิ่มเชิงเลขคณิต vs เชิงเรขาคณิต</h3>' +
       '<label>👥 ประชากรตั้งต้น <b class="b0"></b> คน<input type="range" class="r0" min="100" max="2000" step="100" value="500"></label>' +
