@@ -364,6 +364,23 @@ function qFix(root) {
 function qStrip(t) { return String(t || '').replace(/\s*\[\[img:[^\]]+\]\]/g, ''); }
 try { new MutationObserver(function () { qFix(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 var SIMS = {
+  thunen: function (el) {
+    var C = [['🥛 นม ผัก ผลไม้', 100, 8, '#16a34a'], ['🌾 ข้าวสาลี', 60, 3, '#ca8a04'], ['🐄 เลี้ยงสัตว์', 30, 1, '#a16207']];
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>แบบจำลองของฟอน เทอเนิน: ค่าเช่าทางเศรษฐกิจกับระยะทาง</h3><label>🚚 ค่าขนส่ง <b class="bt"></b><input type="range" class="rt" min="40" max="160" value="100"></label><label>📍 ระยะห่างจากเมือง <b class="bd"></b><input type="range" class="rd" min="0" max="40" value="5"></label><div class="o"></div>';
+    var f = function () {
+      var t = +$('.rt', el).value / 100, d = +$('.rd', el).value, W = 320, H = 160, mx = 40, i, x;
+      $('.bt', el).textContent = (t * 100).toFixed(0) + '%'; $('.bd', el).textContent = d + ' กม.';
+      var rent = function (c, x) { return c[1] - c[2] * t * x; };
+      var svg = '<svg viewBox="0 0 ' + (W + 40) + ' ' + (H + 70) + '" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:12px"><line x1="30" y1="10" x2="30" y2="' + (H + 10) + '" stroke="#334155"/><line x1="30" y1="' + (H + 10) + '" x2="' + (W + 30) + '" y2="' + (H + 10) + '" stroke="#334155"/><text x="34" y="20" font-size="11">ค่าเช่า</text><text x="' + (W - 30) + '" y="' + (H + 24) + '" font-size="11">ระยะทาง →</text>';
+      C.forEach(function (c) { var x2 = Math.min(mx, c[1] / (c[2] * t)); svg += '<line x1="30" y1="' + (H + 10 - c[1] * 1.5) + '" x2="' + (30 + x2 / mx * W) + '" y2="' + (H + 10 - rent(c, x2) * 1.5) + '" stroke="' + c[3] + '" stroke-width="3"/>'; });
+      var best = function (x) { var b = -1, v = 0; C.forEach(function (c, k) { var r = rent(c, x); if (r > v) { v = r; b = k; } }); return b; };
+      for (x = 0; x < mx; x += 0.25) { var b = best(x); svg += '<rect x="' + (30 + x / mx * W) + '" y="' + (H + 34) + '" width="' + (W / mx * 0.25 + 0.5) + '" height="18" fill="' + (b < 0 ? '#e5e7eb' : C[b][3]) + '"/>'; }
+      svg += '<line x1="' + (30 + d / mx * W) + '" y1="10" x2="' + (30 + d / mx * W) + '" y2="' + (H + 56) + '" stroke="#dc2626" stroke-dasharray="4 3"/><text x="32" y="' + (H + 66) + '" font-size="10">🏙️ เมือง (ตลาด)</text></svg>';
+      var b = best(d);
+      $('.o', el).innerHTML = svg + '<div class="w">ที่ระยะ ' + d + ' กม. กิจกรรมที่ให้ค่าเช่าสูงสุด: <b>' + (b < 0 ? 'ไม่คุ้มทำการเกษตร (waste)' : C[b][0]) + '</b><div class="small">' + C.map(function (c) { return c[0] + ' ' + Math.max(0, rent(c, d)).toFixed(0); }).join(' • ') + '</div></div><div class="small muted">P = V − (E + T): ค่าเช่าลดลงเมื่อห่างตลาดเพราะค่าขนส่ง (T) เพิ่ม • ผลผลิตเน่าง่ายหรือหนักอยู่ใกล้เมือง • ลองลดค่าขนส่ง วงแหวนจะขยายออก (ตัวเลขสมมติ ตำรา น.116–117)</div>';
+    };
+    $('.rt', el).oninput = f; $('.rd', el).oninput = f; f();
+  },
   culture: function (el) {
     var R = [
       ['🏰', 'ยุโรป', 'ยุโรปตะวันตก กลาง เหนือ ใต้', 'คอเคซอยด์ (ชนกลุ่มน้อย: ซามี; ปัจจุบันมีผู้อพยพนีกรอยด์และมองโกลอยด์เพิ่ม)', 'อินโด-ยูโรเปียน: อังกฤษ เยอรมัน ฝรั่งเศส สเปน อิตาลี ฯลฯ', 'คริสต์ คาทอลิกและโปรเตสแตนต์ (อิสลามเพิ่มขึ้น ฝรั่งเศสมีมุสลิมมากที่สุดในยุโรป)', 'อุตสาหกรรม เทคโนโลยี', 'แหล่งกำเนิดวัฒนธรรมตะวันตก • ประชาธิปไตย สังคมนิยม ปฏิวัติอุตสาหกรรม การสำรวจ อาณานิคม (ศตวรรษที่ 16)'],
