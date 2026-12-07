@@ -364,6 +364,29 @@ function qFix(root) {
 function qStrip(t) { return String(t || '').replace(/\s*\[\[img:[^\]]+\]\]/g, ''); }
 try { new MutationObserver(function () { qFix(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 var SIMS = {
+  tourtype: function (el) {
+    var F = [['n', '🌿 ใช้ทรัพยากรธรรมชาติเป็นจุดดึงดูดหลัก'], ['c', '🏛️ ใช้วัฒนธรรม/สิ่งที่มนุษย์สร้างเป็นจุดดึงดูดหลัก'], ['a', '🧗 มีความเสี่ยง ตื่นเต้น ต้องใช้ทักษะ'], ['e', '📚 มีการให้ความรู้ อนุรักษ์ ชุมชนมีส่วนร่วม'], ['f', '🌾 เรียนรู้วิถีเกษตร เพาะปลูก เก็บเกี่ยว แปรรูป'], ['m', '💼 ประชุม รางวัลพนักงาน สัมมนา แสดงสินค้า'], ['p', '🚌 แพ็กเกจทัวร์กลุ่มใหญ่ มาตรฐานเดียวกัน ไม่จำกัดจำนวน'], ['s', '🎯 ความสนใจเฉพาะ กลุ่มเล็ก ประสบการณ์แท้จริง']];
+    var on = {};
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>ทริปนี้เป็นการท่องเที่ยวแบบใด</h3><div class="small">แตะเลือกลักษณะของทริป (เลือกได้หลายข้อ)</div><div class="ft"></div><div class="o"></div>';
+    var f = function () {
+      $('.ft', el).innerHTML = F.map(function (x) { return '<button class="btn btn-sm btn-ghost' + (on[x[0]] ? ' on' : '') + '" data-f="' + x[0] + '" style="display:block;width:100%;text-align:left;margin:4px 0">' + x[1] + '</button>'; }).join('');
+      var r = [];
+      if (on.m) r.push('<b>MICE tourism</b> — Meeting, Incentive, Convention, Exhibition');
+      if (on.f) r.push('<b>agritourism</b> — การท่องเที่ยวเชิงเกษตร (เช่น 2567 ข้อ 105)');
+      if (on.n && on.e && on.a) r.push('<b>NEAT</b> — Nature-based + Ecotourism + Adventure ในทริปเดียว (2569 ข้อ 114)');
+      else if (on.n && on.e) r.push('<b>ecotourism</b> — ไม่รบกวนธรรมชาติและวัฒนธรรม ให้ความรู้ ชุมชนได้ประโยชน์ (Québec Declaration 2002)');
+      else if (on.n && on.a) r.push('<b>adventure tourism</b> (soft/hard adventure)');
+      if (on.n && on.c) r.push('<b>hybrid / multi-purpose</b> — อิงธรรมชาติ + วัฒนธรรม');
+      else if (on.n && !r.length) r.push('<b>nature-based tourism</b>');
+      else if (on.c && !r.length) r.push('<b>culture-based tourism</b> (urban, rural, sport, festival, health …)');
+      if (on.p && on.s) r.push('⚠️ แพ็กเกจกลุ่มใหญ่ขัดกับความสนใจเฉพาะกลุ่ม ลองเลือกอย่างใดอย่างหนึ่ง');
+      else if (on.p) r.push('ตลาด: <b>mass tourism</b> — generalization, package tour, conventional');
+      else if (on.s) r.push('ตลาด: <b>niche tourism</b> — particularization, authentic experience (2568 ข้อ 96, 2569 ข้อ 110)');
+      $('.o', el).innerHTML = '<div class="w">' + (r.length ? r.map(function (x) { return '<div>• ' + x + '</div>'; }).join('') : 'ยังไม่ได้เลือกลักษณะ') + '</div><div class="small muted">สรุปจากการจำแนกประเภทการท่องเที่ยว ตำรา น.251–262</div>';
+      $$('[data-f]', el).forEach(function (b) { b.onclick = function () { on[b.dataset.f] = !on[b.dataset.f]; f(); }; });
+    };
+    f();
+  },
   butler: function (el) {
     var S = [
       ['exploration', 'ขั้นบุกเบิก', 'นักท่องเที่ยวน้อย เข้าถึงยาก ต้องผจญภัย ใกล้ชิดธรรมชาติ ยังไม่เห็นผลกระทบ', '🎒 นักผจญภัย/นักเดินทางอิสระ', 'ทางเดินดิน ยังไม่มีที่พัก'],
