@@ -364,6 +364,47 @@ function qFix(root) {
 function qStrip(t) { return String(t || '').replace(/\s*\[\[img:[^\]]+\]\]/g, ''); }
 try { new MutationObserver(function () { qFix(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 var SIMS = {
+  racemap: function (el) {
+    var G = [
+      ['คอเคซอยด์', '#2563eb', [['นอร์ดิก', 62, 12, 'ยุโรปเหนือ: นอร์เวย์ สวีเดน เดนมาร์ก', 'หนาวเย็น', 0], ['อัลไพน์', 47, 10, 'เทือกเขาแอลป์ ยุโรปกลาง: สวิตเซอร์แลนด์ ออสเตรีย', 'อบอุ่นถึงหนาวบนภูเขา', 0], ['เมดิเตอร์เรเนียน', 40, 14, 'รอบทะเลเมดิเตอร์เรเนียน: โปรตุเกส สเปน อิตาลี กรีซ', 'อบอุ่น ฤดูร้อนแห้ง', 0], ['บอลติก', 56, 30, 'รัสเซีย บัลแกเรีย เช็ก ลัตเวีย ลิทัวเนีย', 'หนาวเย็น', 0], ['ตูเรเนียน', 34, 50, 'ตุรกีและเอเชียตะวันตกเฉียงใต้: อิสราเอล อิรัก อิหร่าน อัฟกานิสถาน', 'แห้งแล้ง', 0], ['เฮมิติกและเบอร์เบอร์', 27, 3, 'ตอนเหนือของทะเลทรายสะฮารา แอฟริกา', 'ทะเลทรายร้อนแห้ง', 0], ['อินดิก', 27, 76, 'เหนือของอินเดีย ปากีสถาน ตะวันตกเฉียงเหนือของเมียนมา', 'ร้อน มีฤดูแล้งและฤดูฝน', 0]]],
+      ['มองโกลอยด์', '#ca8a04', [['มองโกลอยด์โบราณ', 40, 110, 'ทิเบต มองโกเลีย จีน เกาหลี ไซบีเรีย ญี่ปุ่น', 'อบอุ่นถึงหนาวจัด', 1], ['อาร์กติกมองโกลอยด์', 68, -150, 'เอสกิโม (อะแลสกา แคนาดา กรีนแลนด์) ซามี (สแกนดิเนเวีย) อีเวนติ', 'หนาวจัด ขั้วโลก', 1], ['อินโด-มาลายู', 5, 110, 'เอเชียตะวันออกเฉียงใต้: เมียนมา ไทย ลาว เวียดนาม มาเลเซีย อินโดนีเซีย ฟิลิปปินส์', 'ร้อนชื้น', 1], ['อเมริกันอินเดียน', 15, -90, 'ทวีปอเมริกาเหนือ (เชโรกี นาวาโฮ โมฮอค) และใต้ (อินคา มายา แอซเต็ก เกชัว) — ในอเมริกาใต้มีมากกว่า', 'หลากหลาย ส่วนใหญ่อบอุ่นถึงร้อน', 1]]],
+      ['นีกรอยด์', '#7c2d12', [['แอฟริกันนีกรอยด์', 0, 25, 'ใต้ทะเลทรายสะฮารา ทวีปแอฟริกา', 'ร้อน', 0], ['นีกรอยด์ในเอเชีย', 10, 95, 'หมู่เกาะอันดามัน สุมาตรา มาเลเซีย ฟิลิปปินส์', 'ร้อนชื้น', 0]]],
+      ['ออสตราลอยด์', '#be185d', [['แอบอริจินี', -25, 133, 'ออสเตรเลีย', 'แห้งแล้งถึงร้อน', 0], ['เวดดา', 7, 81, 'ศรีลังกา', 'ร้อนชื้น', 0], ['ดราวิเดียน', 12, 78, 'ตอนใต้ของอินเดีย', 'ร้อน', 0]]],
+      ['โพลีนีเซีย', '#0f766e', [['โพลีนีเซีย', -20, -150, 'แปซิฟิกตะวันออก: นิวซีแลนด์ (เมารี) ถึงเกาะอีสเตอร์', 'ร้อนชื้นถึงอบอุ่น', 1], ['เมลานีเซีย', -10, 160, 'ตะวันออกของเกาะนิวกินี เช่น ฟีจี', 'ร้อนชื้น', 1], ['ไมโครนีเซีย', 9, 155, 'หมู่เกาะแปซิฟิก ทางเหนือของเมลานีเซีย — กลุ่มผสมเอเชียตะวันออกเฉียงใต้ + เมลานีเซีย', 'ร้อนชื้น', 1]]]
+    ];
+    var X = function (lon) { var L = lon < -30 ? lon + 360 : lon; return (L + 30) / 360 * 600; }, Y = function (lat) { return (80 - lat) / 140 * 260; };
+    var gi = 0, si = 0;
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>กลุ่มเชื้อชาติอยู่ที่ไหน หนาวหรือร้อน</h3><div class="o"></div>';
+    var f = function () {
+      var g = G[gi], h = '<div class="chips">' + G.map(function (x, i) { return '<button class="btn btn-sm btn-ghost' + (i === gi ? ' on' : '') + '" data-g="' + i + '">' + x[0] + '</button>'; }).join(' ') + '</div>';
+      var svg = '<svg viewBox="0 0 600 260" style="width:100%;background:#e0f2fe;border-radius:12px;border:1px solid var(--line)">';
+      [[66.5, 'วงกลมอาร์กติก', '#64748b'], [23.5, 'ทรอปิกออฟแคนเซอร์', '#94a3b8'], [0, 'เส้นศูนย์สูตร', '#dc2626'], [-23.5, 'ทรอปิกออฟแคปริคอร์น', '#94a3b8']].forEach(function (l) { svg += '<line x1="0" x2="600" y1="' + Y(l[0]) + '" y2="' + Y(l[0]) + '" stroke="' + l[2] + '" stroke-dasharray="4 4"/><text x="596" text-anchor="end" y="' + (Y(l[0]) - 4) + '" font-size="15" fill="' + l[2] + '">' + l[1] + '</text>'; });
+      svg += '<rect x="0" y="0" width="600" height="' + Y(66.5) + '" fill="#bfdbfe" opacity=".5"/><rect x="0" y="' + Y(23.5) + '" width="600" height="' + (Y(-23.5) - Y(23.5)) + '" fill="#fde68a" opacity=".35"/>';
+      svg += '<text x="' + X(-170) + '" y="' + Y(-38) + '" font-size="15" fill="#b91c1c">🔥 Ring of Fire</text><rect x="' + X(100) + '" y="' + Y(62) + '" width="' + (X(-70) - X(100)) + '" height="' + (Y(-55) - Y(62)) + '" rx="60" fill="none" stroke="#dc2626" stroke-width="2" opacity=".5"/>';
+      G.forEach(function (x, i) { x[2].forEach(function (s, j) { var on = i === gi; svg += '<circle cx="' + X(s[2]) + '" cy="' + Y(s[1]) + '" r="' + (on ? (j === si ? 15 : 10) : 5) + '" fill="' + x[1] + '" opacity="' + (on ? 1 : .25) + '" stroke="#fff" stroke-width="2"' + (on ? ' data-s="' + j + '" style="cursor:pointer"' : '') + '/>'; if (on && j === si) svg += '<text x="' + Math.min(X(s[2]) + 16, 470) + '" y="' + (Y(s[1]) + 6) + '" font-size="20" font-weight="700" fill="#0f172a" stroke="#fff" stroke-width="4" paint-order="stroke">' + s[0] + '</text>'; }); });
+      svg += '</svg>';
+      h += svg + '<div class="chips" style="margin-top:6px">' + g[2].map(function (s, j) { return '<button class="btn btn-sm btn-ghost' + (j === si ? ' on' : '') + '" data-s="' + j + '">' + s[0] + '</button>'; }).join(' ') + '</div>';
+      if (si >= 0) { var s = g[2][si]; h += '<div class="w" style="border-left:5px solid ' + g[1] + '"><b>' + g[0] + ' › ' + s[0] + '</b><div>📍 ' + s[3] + '</div><div>🌡️ สภาพอากาศโดยรวม: ' + s[4] + ' (ละติจูดราว ' + Math.abs(s[1]) + '°' + (s[1] >= 0 ? 'N' : 'S') + ')</div><div>' + (s[5] ? '🔥 อยู่รอบมหาสมุทรแปซิฟิก (Ring of Fire)' : '⬜ ไม่อยู่รอบมหาสมุทรแปซิฟิก') + '</div></div>'; }
+      else h += '<div class="small muted">แตะจุดหรือปุ่มกลุ่มย่อยเพื่อดูถิ่นที่อยู่</div>';
+      $('.o', el).innerHTML = h + '<div class="small muted">แผนภาพละติจูด–ลองจิจูดแบบย่อ (ไม่มีเส้นขอบทวีป) แถบฟ้า = เขตหนาว แถบเหลือง = เขตร้อน • ถิ่นที่อยู่ตามตำรา น.55–58 • คำบรรยายสภาพอากาศเป็นภาพรวมเพื่อช่วยจำ</div>';
+      $$('[data-g]', el).forEach(function (b) { b.onclick = function () { gi = +b.dataset.g; si = 0; f(); }; });
+      $$('[data-s]', el).forEach(function (b) { b.onclick = function () { si = +b.dataset.s; f(); }; });
+    };
+    f();
+  },
+  langbar: function (el) {
+    var D = [['จีน', 1302, 35], ['สเปน', 427, 31], ['อังกฤษ', 339, 106], ['อาหรับ', 267, 58], ['ฮินดี', 260, 4], ['โปรตุเกส', 202, 12], ['เบงกาลี', 189, 4], ['รัสเซีย', 171, 17], ['ญี่ปุ่น', 128, 2], ['เยอรมัน', 117, 8]];
+    var k = 1;
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>ภาษาที่หนึ่งที่มีผู้ใช้มาก (ตารางที่ 2.1)</h3><div class="chips"><button class="btn btn-sm btn-ghost on" data-k="1">👥 จำนวนผู้ใช้ (ล้านคน)</button> <button class="btn btn-sm btn-ghost" data-k="2">🌍 จำนวนประเทศ</button></div><div class="o"></div>';
+    var f = function () {
+      var arr = D.slice().sort(function (a, b) { return b[k] - a[k]; }), mx = arr[0][k];
+      $$('[data-k]', el).forEach(function (b) { b.classList.toggle('on', +b.dataset.k === k); });
+      $('.o', el).innerHTML = arr.map(function (d, i) { return '<div style="display:flex;align-items:center;gap:6px;margin:3px 0"><span style="width:92px;font-size:14px;white-space:nowrap">' + (i + 1) + '. ' + d[0] + '</span><span style="flex:1;background:#f1f5f9;border-radius:6px;overflow:hidden"><span style="display:block;height:18px;width:' + (d[k] / mx * 100) + '%;background:' + (d[0] === 'อังกฤษ' ? '#dc2626' : '#2563eb') + '"></span></span><b style="width:52px;text-align:right;font-size:14px">' + d[k].toLocaleString() + '</b></div>'; }).join('') +
+        '<div class="w">' + (k === 1 ? '👥 ภาษาจีนมีผู้ใช้มากที่สุด (1,302 ล้านคน) มากกว่าอันดับ 2 (สเปน) ราว 3 เท่า' : '🌍 ภาษาอังกฤษใช้ใน <b>106 ประเทศ</b> มากที่สุด แม้ผู้ใช้เป็นภาษาที่หนึ่งเป็นอันดับ 3 — เพราะใช้ในสหราชอาณาจักรและประเทศที่เคยเป็นอาณานิคมของอังกฤษ จึงเป็นภาษากลางที่แพร่หลายที่สุด') + '</div><div class="small muted">ข้อมูล ค.ศ. 2016 ตารางที่ 2.1 (Getis et al., 2017: 162)</div>';
+    };
+    $$('[data-k]', el).forEach(function (b) { b.onclick = function () { k = +b.dataset.k; f(); }; });
+    f();
+  },
   aging: function (el) {
     el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>ไทยกำลังเป็นสังคมสูงวัยระดับใด</h3><label>📅 ปี พ.ศ. <b class="by"></b><input type="range" class="ry" min="2538" max="2580" value="2564"></label><div class="o"></div>';
     var pts = [[2538, 7], [2548, 10], [2564, 20], [2574, 28], [2580, 31]];
