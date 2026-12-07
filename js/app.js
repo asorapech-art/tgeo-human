@@ -364,6 +364,22 @@ function qFix(root) {
 function qStrip(t) { return String(t || '').replace(/\s*\[\[img:[^\]]+\]\]/g, ''); }
 try { new MutationObserver(function () { qFix(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 var SIMS = {
+  foodchain: function (el) {
+    var S = [['🌱', 'ผลิต/เพาะปลูก', 'loss'], ['🧺', 'เก็บเกี่ยว/หลังเก็บเกี่ยว', 'loss'], ['🏭', 'แปรรูป', 'loss'], ['🚚', 'กระจายสินค้า', 'loss'], ['🏪', 'ค้าปลีก', 'waste'], ['🍽️', 'บริโภค', 'waste']];
+    var C = [
+      ['ผักถูกน้ำท่วมก่อนเก็บเกี่ยวในจีน', 0], ['ข้าวในยุ้งฉางชื้นขึ้นราเพราะไม่มีที่เก็บดี', 1], ['ผลไม้ช้ำเน่าระหว่างขนส่งบนถนนชำรุด', 3], ['ตักแตนกินไร่ข้าวโพดในแอฟริกาตะวันออก', 0],
+      ['ซูเปอร์มาร์เก็ตพ่นสีย้อมครามบนอาหารก่อนทิ้ง', 4], ['ร้านคัดผักหน้าตาไม่สวยทิ้ง', 4], ['ครอบครัวทิ้งอาหารเพราะนิยมของสดใหม่', 5], ['ตัดแต่งเฉือนผักทิ้งเพื่อให้สวย', 5]
+    ];
+    var i = 0, sc = 0;
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>food loss หรือ food waste — เกิดตรงไหนของโซ่อุปทาน</h3><div class="o"></div>';
+    var chain = function (hi) { return '<div style="display:flex;gap:4px;margin:8px 0">' + S.map(function (s, k) { return '<div style="flex:1;text-align:center;padding:6px 2px;border-radius:10px;font-size:11px;border:2px solid ' + (k === hi ? '#ea580c' : 'transparent') + ';background:' + (s[2] === 'loss' ? '#dbeafe' : '#fed7aa') + '"><div style="font-size:18px">' + s[0] + '</div>' + s[1] + '</div>'; }).join('') + '</div><div class="small"><span style="background:#dbeafe;padding:1px 6px;border-radius:6px">food loss</span> ผลิต → กระจาย • <span style="background:#fed7aa;padding:1px 6px;border-radius:6px">food waste</span> ค้าปลีก → บริโภค</div>'; };
+    var f = function (msg, hi) {
+      if (i >= C.length) { $('.o', el).innerHTML = chain(-1) + '<div class="w">ได้ <b>' + sc + '/' + C.length + '</b> 🎉<div class="small">ประเทศกำลังพัฒนาในเอเชียและแอฟริกา: สูญเสียกว่าร้อยละ 90 ช่วงผลิตถึงกระจาย (loss) • ประเทศพัฒนาแล้ว: ทิ้งมากช่วงบริโภค (waste)</div></div><button class="btn btn-sm btn-ghost" data-r="1">เล่นใหม่</button>'; $('[data-r]', el).onclick = function () { i = 0; sc = 0; f(); }; return; }
+      $('.o', el).innerHTML = chain(hi === undefined ? -1 : hi) + '<div class="small" style="margin-top:6px">สถานการณ์ ' + (i + 1) + '/' + C.length + '</div><div class="w"><b>' + C[i][0] + '</b></div><div class="chips"><button class="btn btn-sm btn-ghost" data-k="loss">food loss</button> <button class="btn btn-sm btn-ghost" data-k="waste">food waste</button></div>' + (msg || '') + '<div class="small muted">นิยาม FAO • ตำรา น.316–319 • 2567 ข้อ 107, 2568 ข้อ 108–109</div>';
+      $$('[data-k]', el).forEach(function (b) { b.onclick = function () { var st = C[i][1], ans = S[st][2], ok = b.dataset.k === ans; if (ok) sc++; var m = '<div class="small">' + (ok ? '✅ ถูก' : '❌ ไม่ใช่') + ' — เกิดขั้น <b>' + S[st][1] + '</b> = food ' + ans + '</div>'; i++; f(m, st); }; });
+    };
+    f();
+  },
   agrev: function (el) {
     var R = [
       ['ครั้งที่ 1', 'Neolithic ราว 10,000–12,000 ปีก่อน', 'ยังชีพ บริโภคในท้องถิ่น', 'คน + สัตว์ เครื่องมือง่าย (ไถ จอบ เสียม) — labor intensive', 'ที่ดินของชุมชน (communal tenure)', ['🌾 เลือกพืชป่ามาปลูก (ธัญพืช มัน)', '🐐 เลี้ยงสัตว์ (สุกร แพะ แกะ โค กระบือ)', '🏘️ เกิดหมู่บ้าน สังคมชนบท', '👥 ประชากรเพิ่ม'], 10],
