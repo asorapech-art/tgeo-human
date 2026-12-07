@@ -354,6 +354,20 @@ function zoom(src) {
 /* ---------------- sims ---------------- */
 function stat(l, v, c) { return '<div class="sst"><small>' + l + '</small><b style="color:' + (c || 'var(--brand)') + '">' + v + '</b></div>'; }
 var SIMS = {
+  aging: function (el) {
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>ไทยกำลังเป็นสังคมสูงวัยระดับใด</h3><label>📅 ปี พ.ศ. <b class="by"></b><input type="range" class="ry" min="2538" max="2580" value="2564"></label><div class="o"></div>';
+    var pts = [[2538, 7], [2548, 10], [2564, 20], [2574, 28], [2580, 31]];
+    var f = function () {
+      var y = +$('.ry', el).value, p = 0, i;
+      for (i = 0; i < pts.length - 1; i++) if (y >= pts[i][0] && y <= pts[i + 1][0]) p = pts[i][1] + (y - pts[i][0]) / (pts[i + 1][0] - pts[i][0]) * (pts[i + 1][1] - pts[i][1]);
+      $('.by', el).textContent = y;
+      var c = p >= 28 ? ['🔴', 'สังคมสูงวัยระดับสุดยอด (super-aged society)', 'ผู้สูงวัย 60+ ตั้งแต่ร้อยละ 28 (ภาพที่ 1.42 คาดว่าไทยถึงราว พ.ศ. 2574)', '#7f1d1d'] : p >= 20 ? ['🟠', 'สังคมสูงวัยอย่างสมบูรณ์ (complete aged society)', 'ผู้สูงวัย 60+ ตั้งแต่ร้อยละ 20 ของประชากร (ตำรา น.42)', '#c2410c'] : p >= 10 ? ['🟡', 'สังคมสูงวัย (aging society)', 'ผู้สูงวัย 60+ ตั้งแต่ร้อยละ 10 ของประชากร (ตำรา น.42)', '#ca8a04'] : ['🟢', 'ยังไม่เป็นสังคมสูงวัย', 'ผู้สูงวัย 60+ ต่ำกว่าร้อยละ 10', '#15803d'];
+      var dots = ''; for (i = 0; i < 100; i++) dots += '<span style="display:inline-block;width:10%;text-align:center;font-size:15px">' + (i < Math.round(p) ? '👴' : '🧑') + '</span>';
+      $('.o', el).innerHTML = '<div class="w" style="border-left:5px solid ' + c[3] + '"><b>' + c[0] + ' ' + c[1] + '</b><div>ผู้สูงวัย 60 ปีขึ้นไปราว <b>ร้อยละ ' + p.toFixed(0) + '</b> — ' + c[2] + '</div></div><div style="line-height:1.3;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px">' + dots + '</div>' +
+        '<div class="small muted">คน 100 คนในประเทศ: 👴 = อายุ 60 ปีขึ้นไป • ค่าระหว่างปีประมาณจากภาพที่ 1.42 (สสส. 2561: 2548 = 10%, 2564 = 20%, 2574 = 28%) • เกณฑ์ร้อยละ 28 (super-aged) มาจากภาพที่ 1.42 ไม่อยู่ในเนื้อความตำรา</div>';
+    };
+    $('.ry', el).oninput = f; f();
+  },
   malthus: function (el) {
     el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>มัลทัส vs โบสรัป: ประชากรกับอาหาร</h3>' +
       '<label>🔁 จำนวนรอบเวลา (รอบละ 25 ปี) <b class="bn"></b><input type="range" class="rn" min="2" max="8" value="6"></label>' +
