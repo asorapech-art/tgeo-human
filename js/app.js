@@ -364,6 +364,23 @@ function qFix(root) {
 function qStrip(t) { return String(t || '').replace(/\s*\[\[img:[^\]]+\]\]/g, ''); }
 try { new MutationObserver(function () { qFix(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 var SIMS = {
+  agrev: function (el) {
+    var R = [
+      ['ครั้งที่ 1', 'Neolithic ราว 10,000–12,000 ปีก่อน', 'ยังชีพ บริโภคในท้องถิ่น', 'คน + สัตว์ เครื่องมือง่าย (ไถ จอบ เสียม) — labor intensive', 'ที่ดินของชุมชน (communal tenure)', ['🌾 เลือกพืชป่ามาปลูก (ธัญพืช มัน)', '🐐 เลี้ยงสัตว์ (สุกร แพะ แกะ โค กระบือ)', '🏘️ เกิดหมู่บ้าน สังคมชนบท', '👥 ประชากรเพิ่ม'], 10],
+      ['ครั้งที่ 2', 'คู่กับปฏิวัติอุตสาหกรรม ศตวรรษที่ 17–18 สหราชอาณาจักร/ยุโรปตะวันตก', '<b>เพื่อการค้า</b> ผลิตมาก หวังเงินตรา (เลี้ยงแรงงานในเมือง)', 'คน + สัตว์ + เครื่องทุ่นแรงแบบง่าย (seed drill ของ Jethro Tull)', 'ล้อมรั้วฟาร์ม (enclosure) ปัจเจกบุคคล', ['💧 ปุ๋ย ชลประทาน ระบายน้ำ', '🔄 ปลูกหมุนเวียนแทนปล่อยว่าง', '🧑‍🌾 แบ่งชั้นแรงงาน ครอบครัวเกษตร', '🏭 ศักดินาเสื่อม ทุนนิยมโต'], 45],
+      ['ครั้งที่ 3 (ปฏิวัติเขียว)', 'เริ่มทศวรรษ 1940 ขยาย 1960', 'ประสิทธิภาพ กำไร อุตสาหกรรมอาหาร', '<b>เครื่องจักร เทคโนโลยีชีวภาพ พันธุวิศวกรรม</b> ปุ๋ยเคมี — capital intensive', 'บรรษัทขนาดใหญ่ (economy of scale)', ['🧬 พืชลูกผสมให้ผลผลิตสูง', '🚜 เครื่องจักรแทนแรงงาน', '🏢 ผลิตในรูปบรรษัท', '🌽 เฉพาะทาง เกษตรเชิงเดี่ยว (specialization)'], 95]
+    ];
+    var k = 0;
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>การปฏิวัติการเกษตร 3 ครั้ง</h3><div class="o"></div>';
+    var f = function () {
+      var r = R[k];
+      $('.o', el).innerHTML = '<div class="chips">' + R.map(function (x, i) { return '<button class="btn btn-sm btn-ghost' + (i === k ? ' on' : '') + '" data-k="' + i + '">' + x[0] + '</button>'; }).join(' ') + '</div>' +
+        '<div style="display:flex;gap:8px;align-items:center;margin:8px 0"><span class="small" style="width:70px">ใช้แรงงาน</span><span style="flex:1;background:#f1f5f9;height:12px;border-radius:6px;overflow:hidden"><span style="display:block;height:100%;width:' + (100 - r[6] * 0.8) + '%;background:#ea580c"></span></span></div><div style="display:flex;gap:8px;align-items:center;margin:8px 0"><span class="small" style="width:70px">ใช้ทุน/เทคโนโลยี</span><span style="flex:1;background:#f1f5f9;height:12px;border-radius:6px;overflow:hidden"><span style="display:block;height:100%;width:' + r[6] + '%;background:#2563eb"></span></span></div>' +
+        '<div class="w"><b>' + r[0] + '</b> — ' + r[1] + '<div>🎯 เป้าหมาย: ' + r[2] + '</div><div>🛠️ ปัจจัยการผลิต: ' + r[3] + '</div><div>🗺️ ที่ดิน/องค์กร: ' + r[4] + '</div><div style="margin-top:4px">' + r[5].join('<br>') + '</div></div><div class="small muted">ตำรา น.279–283 (เสน่ห์ ญาณสาร, 2554; Swanson, 2015) • 2568 ข้อ 118: \"เพื่อการค้า\" เป็นเป้าหมายครั้งที่ 2 ไม่ใช่ครั้งที่ 3</div>';
+      $$('[data-k]', el).forEach(function (b) { b.onclick = function () { k = +b.dataset.k; f(); }; });
+    };
+    f();
+  },
   creative: function (el) {
     var C = [
       ['ลงมือทำพระพิมพ์ดินเผากับปราชญ์ท้องถิ่น', 2], ['ออกแบบลายผ้าบนกระดาษสาแล้วทำการ์ดเอง', 2], ['เทศกาลเชฟชุมชนใช้วัตถุดิบท้องถิ่น', 1], ['ตลาดย้อนยุค แต่งกายแบบไทยในงานเทศกาล', 1],
