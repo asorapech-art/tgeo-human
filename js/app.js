@@ -364,6 +364,19 @@ function qFix(root) {
 function qStrip(t) { return String(t || '').replace(/\s*\[\[img:[^\]]+\]\]/g, ''); }
 try { new MutationObserver(function () { qFix(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 var SIMS = {
+  poverty: function (el) {
+    var H = [1500, 2100, 2600, 3000, 3500, 4200, 5200, 6800, 9000, 16000];
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>ความยากจนสัมบูรณ์ vs สัมพัทธ์</h3><label>💰 รายได้ทุกครัวเรือนเพิ่มขึ้น <b class="bg"></b><input type="range" class="rg" min="0" max="100" step="10" value="0"></label><label>📏 เส้นความยากจน (สัมบูรณ์) <b class="bl"></b><input type="range" class="rl" min="1500" max="4000" step="100" value="2700"></label><div class="o"></div>';
+    var f = function () {
+      var g = +$('.rg', el).value, L = +$('.rl', el).value, inc = H.map(function (h) { return Math.round(h * (1 + g / 100)); });
+      var mean = inc.reduce(function (a, b) { return a + b; }, 0) / inc.length, R = mean * 0.5;
+      $('.bg', el).textContent = '+' + g + '%'; $('.bl', el).textContent = L.toLocaleString() + ' บาท/คน/เดือน';
+      var mx = Math.max.apply(null, inc), na = 0, nr = 0;
+      var rows = inc.map(function (v, i) { var a = v < L, r = v < R; if (a) na++; if (r) nr++; return '<div style="display:flex;align-items:center;gap:6px;margin:2px 0"><span style="width:28px;font-size:13px">#' + (i + 1) + '</span><span style="flex:1;position:relative;background:#f1f5f9;height:16px;border-radius:5px;overflow:hidden"><span style="position:absolute;left:0;top:0;bottom:0;width:' + (v / mx * 100) + '%;background:' + (a ? '#dc2626' : '#16a34a') + '"></span></span><span style="width:52px;text-align:right;font-size:12px">' + v.toLocaleString() + '</span><span style="width:22px;text-align:center">' + (r ? '🟠' : '') + '</span></div>'; }).join('');
+      $('.o', el).innerHTML = rows + '<div class="w"><div>🔴 <b>สัมบูรณ์</b>: รายได้ต่ำกว่าเส้น ' + L.toLocaleString() + ' บาท → ยากจน <b>' + na + '</b> ครัวเรือน</div><div>🟠 <b>สัมพัทธ์</b>: ต่ำกว่าร้อยละ 50 ของรายได้เฉลี่ย (' + Math.round(R).toLocaleString() + ' บาท) → ยากจน <b>' + nr + '</b> ครัวเรือน</div><div class="small">ลองเพิ่มรายได้ทุกครัวเรือน: คนจนแบบสัมบูรณ์ลดลง แต่คนจนแบบสัมพัทธ์ไม่ลด เพราะเทียบกับคนอื่นในสังคม (การกระจายรายได้)</div></div><div class="small muted">รายได้ 10 ครัวเรือนเป็นตัวเลขสมมติ • เส้นความยากจนไทย พ.ศ. 2559 เฉลี่ย 2,667 บาท/คน/เดือน • ธนาคารโลก 1.90 ดอลลาร์/วัน (ตำรา น.168–169)</div>';
+    };
+    $('.rg', el).oninput = f; $('.rl', el).oninput = f; f();
+  },
   friedmann: function (el) {
     var S = [
       ['1 Pre-industrial', 'ก่อนอุตสาหกรรม', [[40, 8], [110, 8], [180, 8], [250, 8], [320, 8]], [], 'ชุมชนเล็กขนาดใกล้เคียงกัน เศรษฐกิจท้องถิ่น ต่างคนต่างอยู่'],
