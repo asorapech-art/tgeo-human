@@ -364,6 +364,26 @@ function qFix(root) {
 function qStrip(t) { return String(t || '').replace(/\s*\[\[img:[^\]]+\]\]/g, ''); }
 try { new MutationObserver(function () { qFix(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 var SIMS = {
+  urbstage: function (el) {
+    var S = [
+      ['ก. urbanization', 'การทำให้เป็นเมือง', [2, 0, -1], 'ยุคปฏิวัติอุตสาหกรรม แรงงานชนบทหลั่งไหลเข้าโรงงาน ประชากร<b>กระจุกตัวใจกลางเมือง</b>'],
+      ['ข. suburbanization', 'การเติบโตของเขตชานเมือง', [-1, 2, -1], 'ตัวเมืองแออัด + รถราง รถไฟ รถยนต์ → คนย้ายออกไปอยู่<b>ชานเมือง</b> ชานเมืองโตเร็วที่สุด'],
+      ['ค. counter-urbanization', 'การถ่วงความเป็นเมือง', [-2, -1, 1], 'คนละทิ้งเมืองเดิม ย้ายไปอยู่<b>ชนบทรอบนอก</b>/เมืองเล็ก แบ่งเขตเมือง–ชนบทยากขึ้น'],
+      ['ง. re-urbanization', 'การย้ายกลับสู่เมือง', [1, -1, 0], '<b>นโยบายฟื้นฟูตัวเมืองเดิม</b>ของรัฐ ทำให้คนย้ายกลับเข้ามาอยู่ใจกลางเมือง']
+    ];
+    var k = 0, Z = ['ใจกลางเมือง (core)', 'ชานเมือง (fringe)', 'ชนบทรอบนอก (rural)'];
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>4 ลำดับขั้นของเมืองในกลุ่มประเทศ MEDC</h3><div class="o"></div>';
+    var col = function (v) { return v >= 2 ? '#15803d' : v === 1 ? '#4ade80' : v === 0 ? '#e2e8f0' : v === -1 ? '#fca5a5' : '#dc2626'; };
+    var sym = function (v) { return v >= 2 ? '▲▲ เพิ่มมาก' : v === 1 ? '▲ เพิ่ม' : v === 0 ? '■ ทรงตัว' : v === -1 ? '▼ ลด' : '▼▼ ลดมาก'; };
+    var f = function () {
+      var st = S[k], d = st[2];
+      var svg = '<svg viewBox="0 0 220 220" style="width:100%;max-width:260px;display:block;margin:6px auto"><circle cx="110" cy="110" r="105" fill="' + col(d[2]) + '" stroke="#64748b"/><circle cx="110" cy="110" r="70" fill="' + col(d[1]) + '" stroke="#64748b"/><circle cx="110" cy="110" r="34" fill="' + col(d[0]) + '" stroke="#334155"/><text x="110" y="114" text-anchor="middle" font-size="12">core</text><text x="110" y="62" text-anchor="middle" font-size="12">fringe</text><text x="110" y="24" text-anchor="middle" font-size="12">rural</text></svg>';
+      $('.o', el).innerHTML = '<div class="chips">' + S.map(function (x, i) { return '<button class="btn btn-sm btn-ghost' + (i === k ? ' on' : '') + '" data-k="' + i + '">' + x[0] + '</button>'; }).join(' ') + '</div>' + svg +
+        '<div class="w"><b>' + st[0] + ' — ' + st[1] + '</b><div>' + st[3] + '</div><div style="margin-top:6px">' + Z.map(function (z, i) { return '<div>' + z + ': <b>' + sym(d[i]) + '</b></div>'; }).join('') + '</div></div><div class="small muted">สีเขียว = ประชากรเพิ่ม • สีแดง = ประชากรลด • เป็นภาพเชิงแนวคิดตามลำดับขั้นของ Pacione (2009) ตำรา น.191–192 • ภาพแบบนี้เคยออกสอบ 2567 ข้อ 94</div>';
+      $$('[data-k]', el).forEach(function (b) { b.onclick = function () { k = +b.dataset.k; f(); }; });
+    };
+    f();
+  },
   poverty: function (el) {
     var H = [1500, 2100, 2600, 3000, 3500, 4200, 5200, 6800, 9000, 16000];
     el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>ความยากจนสัมบูรณ์ vs สัมพัทธ์</h3><label>💰 รายได้ทุกครัวเรือนเพิ่มขึ้น <b class="bg"></b><input type="range" class="rg" min="0" max="100" step="10" value="0"></label><label>📏 เส้นความยากจน (สัมบูรณ์) <b class="bl"></b><input type="range" class="rl" min="1500" max="4000" step="100" value="2700"></label><div class="o"></div>';
