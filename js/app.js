@@ -364,6 +364,39 @@ function qFix(root) {
 function qStrip(t) { return String(t || '').replace(/\s*\[\[img:[^\]]+\]\]/g, ''); }
 try { new MutationObserver(function () { qFix(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 var SIMS = {
+  diffuse: function (el) {
+    var T = [
+      ['ลำดับชั้น', 'hierarchical', 'จากผู้นำหรือเมืองใหญ่ → เมืองรอง → เมืองเล็ก ข้ามระยะทางได้', 'การแต่งกายในราชสำนักสมัยรัชกาลที่ 5 → ขุนนาง → ราษฎร • ร้านอาหารไทยในต่างประเทศเริ่มจากเมืองใหญ่'],
+      ['ติดต่อ', 'contagious', 'ไปสู่สิ่งที่อยู่ติดกันหรือใกล้กันก่อน ทุกทิศทาง ไม่สนลำดับชั้น เหมือนโรคติดต่อ', 'แนวความคิดจากคนหนึ่งสู่ครอบครัวและกลุ่มเพื่อน'],
+      ['กระตุ้น', 'stimulus', 'แพร่ไปที่ใหม่แล้ว<b>ปรับเปลี่ยนบางอย่าง</b>ให้เข้ากับพื้นที่ใหม่', 'เมนูมังสวิรัติของแมคโดนัลด์ในอินเดีย • ชาวไซบีเรียเลี้ยงกวางเรนเดียร์หลังรู้ว่าคนทางใต้เลี้ยงโคและม้า'],
+      ['ย้ายที่ใหม่', 'relocation', '<b>คนอพยพไปตั้งถิ่นฐานใหม่</b> นำเชื้อชาติ ภาษา ศาสนา ประเพณีไปด้วย', 'ชาวสเปนอพยพสู่อเมริกาใต้ • ชาวอังกฤษอพยพสู่ออสเตรเลีย']
+    ];
+    var N = 9, k = 0, st = 0, BIG = [[1, 1], [7, 2], [4, 7]], MID = [[2, 4], [6, 5], [8, 8], [0, 7], [5, 1]];
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>การแพร่กระจายวัฒนธรรม 4 แบบ</h3><div class="o"></div>';
+    var isIn = function (a, x, y) { return a.some(function (p) { return p[0] === x && p[1] === y; }); };
+    var f = function () {
+      var h = '<div class="chips">' + T.map(function (t, i) { return '<button class="btn btn-sm btn-ghost' + (i === k ? ' on' : '') + '" data-k="' + i + '">' + t[0] + '</button>'; }).join(' ') + '</div>';
+      var svg = '<svg viewBox="0 0 300 300" style="width:100%;max-width:340px;display:block;margin:6px auto;background:#f8fafc;border:1px solid var(--line);border-radius:12px">', x, y;
+      for (y = 0; y < N; y++) for (x = 0; x < N; x++) {
+        var cx = 20 + x * 32.5, cy = 20 + y * 32.5, on = false, col = '#ef4444', r = k !== 0 ? 6 : isIn(BIG, x, y) ? 10 : isIn(MID, x, y) ? 7 : 5;
+        if (k === 0) on = (st >= 1 && isIn(BIG, x, y)) || (st >= 2 && isIn(MID, x, y)) || (st >= 3 && (x + y) % 2 === 0) || st >= 4;
+        if (k === 1 || k === 2) { var d = Math.abs(x - 1) + Math.abs(y - 1); on = d <= st * 2 - 1 && st > 0 || (x === 1 && y === 1); if (k === 2 && d > 3) col = '#f59e0b'; }
+        if (k === 3) { var src = x <= 2 && y <= 2, dst = x >= 6 && y >= 6; on = (src && st < 2) || (src && st >= 2 && (x + y) % 2) || (dst && st >= 2); if (st >= 1 && st < 2 && src) col = '#ef4444'; }
+        if (k === 0 && st === 0 && x === 1 && y === 1) on = true;
+        svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + (on ? col : '#e2e8f0') + '" stroke="#94a3b8" stroke-width=".8"/>';
+      }
+      if (k === 3 && st >= 1) svg += '<path d="M85 85 Q190 60 220 215" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#ah)"/><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2563eb"/></marker></defs>';
+      svg += '</svg>';
+      var t = T[k];
+      h += svg + '<div style="display:flex;gap:6px;justify-content:center"><button class="btn btn-sm" data-step="1">▶ ขั้นต่อไป</button><button class="btn btn-sm btn-ghost" data-step="0">↺ เริ่มใหม่</button></div>';
+      h += '<div class="w"><b>แบบ' + t[0] + ' (' + t[1] + ' diffusion)</b><div>' + t[2] + '</div><div class="small">ตัวอย่าง: ' + t[3] + '</div></div>';
+      h += '<div class="small muted">' + (k < 3 ? 'การแพร่กระจายโดยการขยายตัว (expansion diffusion): พื้นที่หรือสมาชิกเพิ่มขึ้น' : 'การแพร่กระจายโดยการย้ายที่ใหม่: คนต้องย้ายไปด้วย') + (k === 0 ? ' • จุดใหญ่ = เมืองใหญ่' : '') + (k === 2 ? ' • สีส้ม = ถูกดัดแปลงให้เข้ากับพื้นที่ใหม่' : '') + ' • ขั้นที่ ' + st + '/4 (ตำรา น.81–83)</div>';
+      $('.o', el).innerHTML = h;
+      $$('[data-k]', el).forEach(function (b) { b.onclick = function () { k = +b.dataset.k; st = 0; f(); }; });
+      $$('[data-step]', el).forEach(function (b) { b.onclick = function () { st = +b.dataset.step ? Math.min(4, st + 1) : 0; f(); }; });
+    };
+    f();
+  },
   religion: function (el) {
     var R = [
       ['✝️', 'คริสต์', 2100, 'ศาสนาสากล', 'เอกเทวนิยม', 'ปาเลสไตน์ คริสต์ศตวรรษที่ 1 (ปฏิรูปศาสนายูดาห์)', 'แพร่ด้วยการเน้นเผยแผ่ศาสนาและระบบอาณานิคม • 3 นิกาย: ออร์ทอดอกซ์ • โรมันคาทอลิก (ศูนย์กลาง นครรัฐวาติกัน) • โปรเตสแตนต์ (แยกในศตวรรษที่ 16)'],
