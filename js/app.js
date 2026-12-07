@@ -364,6 +364,20 @@ function qFix(root) {
 function qStrip(t) { return String(t || '').replace(/\s*\[\[img:[^\]]+\]\]/g, ''); }
 try { new MutationObserver(function () { qFix(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 var SIMS = {
+  uhi: function (el) {
+    var Z = ['ชนบท', 'ชานเมือง', 'ที่อยู่อาศัย', 'CBD', 'ที่อยู่อาศัย', 'สวน/ชานเมือง', 'ชนบท'], B = [0, 0.35, 0.65, 1, 0.65, 0.3, 0];
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>เกาะความร้อนเมือง (urban heat island)</h3><label>🏢 อาคาร คอนกรีต ยางมะตอย <b class="bb"></b><input type="range" class="rb" min="0" max="100" value="70"></label><label>🌳 พื้นที่สีเขียวในเมือง <b class="bg"></b><input type="range" class="rg" min="0" max="60" value="10"></label><label>🌙 ช่วงเวลา <b class="bt"></b><input type="range" class="rt" min="0" max="1" value="1"></label><label>💨 ลม <b class="bw"></b><input type="range" class="rw" min="0" max="2" value="0"></label><div class="o"></div>';
+    var f = function () {
+      var bd = +$('.rb', el).value, gr = +$('.rg', el).value, nt = +$('.rt', el).value, w = +$('.rw', el).value;
+      $('.bb', el).textContent = bd + '%'; $('.bg', el).textContent = gr + '%'; $('.bt', el).textContent = nt ? 'กลางคืน' : 'กลางวัน'; $('.bw', el).textContent = ['สงบ', 'ลมอ่อน', 'ลมแรง'][w];
+      var amp = 4 * (bd / 70) * (1 - gr / 100) * (nt ? 1.25 : 0.7) * [1, 0.7, 0.3][w];
+      var T = B.map(function (b) { return 28 + amp * b; }), mx = Math.max.apply(null, T);
+      var pts = T.map(function (t, i) { return (20 + i * 53) + ',' + (110 - (t - 27) * 14); }).join(' ');
+      var svg = '<svg viewBox="0 0 360 140" style="width:100%;background:#f8fafc;border:1px solid var(--line);border-radius:12px"><polyline points="' + pts + '" fill="none" stroke="#dc2626" stroke-width="3"/>' + T.map(function (t, i) { return '<circle cx="' + (20 + i * 53) + '" cy="' + (110 - (t - 27) * 14) + '" r="4" fill="#dc2626"/><text x="' + (20 + i * 53) + '" y="134" font-size="9" text-anchor="middle">' + Z[i] + '</text><text x="' + (20 + i * 53) + '" y="' + (100 - (t - 27) * 14) + '" font-size="9" text-anchor="middle">' + t.toFixed(1) + '</text>'; }).join('') + '</svg>';
+      $('.o', el).innerHTML = svg + '<div class="w">เมืองร้อนกว่าชนบท <b>' + amp.toFixed(1) + ' °C</b> — ร้อนสุดที่ <b>CBD</b> (อาคารหนาแน่น คอนกรีต ความร้อนจากเครื่องปรับอากาศและรถยนต์)<div class="small">ตำรา: ต่างกันเฉลี่ยราว 2–4 °C • ต่างมากในกลางคืน ฤดูหนาว และเมื่อลมสงบ • ผล: ใช้ไฟฟ้าเพิ่ม ก๊าซเรือนกระจกเพิ่ม สุขภาพแย่ลง • เกิด smog และ urban dust dome</div></div><div class="small muted">ตัวเลขเป็นแบบจำลองเชิงแนวคิด ไม่ใช่ข้อมูลจริง • ตำรา น.221–223</div>';
+    };
+    ['.rb', '.rg', '.rt', '.rw'].forEach(function (s) { $(s, el).oninput = f; }); f();
+  },
   urbmodel: function (el) {
     var Z = [['1 CBD', '#dc2626'], ['2 ค้าส่ง/อุตสาหกรรมเบา (zone in transition)', '#f59e0b'], ['3 ที่อยู่อาศัยชนชั้นล่าง', '#fde68a'], ['4 ที่อยู่อาศัยชนชั้นกลาง', '#86efac'], ['5 ที่อยู่อาศัยชนชั้นสูง', '#16a34a'], ['6 อุตสาหกรรมหนัก', '#64748b'], ['7 ศูนย์ธุรกิจรอบนอก', '#a855f7'], ['8 ชานเมืองที่อยู่อาศัย', '#bae6fd'], ['9 ชานเมืองอุตสาหกรรม', '#94a3b8']];
     var M = [
