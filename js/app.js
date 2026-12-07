@@ -354,6 +354,45 @@ function zoom(src) {
 /* ---------------- sims ---------------- */
 function stat(l, v, c) { return '<div class="sst"><small>' + l + '</small><b style="color:' + (c || 'var(--brand)') + '">' + v + '</b></div>'; }
 var SIMS = {
+  popgrow: function (el) {
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>เพิ่มเชิงเลขคณิต vs เชิงเรขาคณิต</h3>' +
+      '<label>👥 ประชากรตั้งต้น <b class="b0"></b> คน<input type="range" class="r0" min="100" max="2000" step="100" value="500"></label>' +
+      '<label>➕ เพิ่มเชิงเลขคณิต ปีละ <b class="ba"></b> คน<input type="range" class="ra" min="10" max="200" step="10" value="50"></label>' +
+      '<label>📈 เพิ่มเชิงเรขาคณิต ปีละ <b class="bg"></b> %<input type="range" class="rg" min="0.5" max="10" step="0.5" value="5"></label>' +
+      '<label>⏳ จำนวนปี <b class="by"></b> ปี<input type="range" class="ry" min="5" max="60" step="5" value="30"></label><div class="o"></div>';
+    var f = function () {
+      var P = +$('.r0', el).value, a = +$('.ra', el).value, g = +$('.rg', el).value / 100, Y = +$('.ry', el).value;
+      $('.b0', el).textContent = P.toLocaleString(); $('.ba', el).textContent = a; $('.bg', el).textContent = (g * 100).toFixed(1); $('.by', el).textContent = Y;
+      var A = [], G = [], i;
+      for (i = 0; i <= Y; i++) { A.push(P + a * i); G.push(P * Math.pow(1 + g, i)); }
+      var mx = Math.max(A[Y], G[Y]), W = 320, H = 170, pt = function (arr) { return arr.map(function (v, k) { return (30 + k * (W - 40) / Y).toFixed(1) + ',' + (H - 20 - v / mx * (H - 35)).toFixed(1); }).join(' '); };
+      var dt = Math.round(70 / (g * 100));
+      $('.o', el).innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:520px;background:#fff;border-radius:12px;border:1px solid var(--line)"><line x1="30" y1="' + (H - 20) + '" x2="' + (W - 10) + '" y2="' + (H - 20) + '" stroke="#94a3b8"/><line x1="30" y1="10" x2="30" y2="' + (H - 20) + '" stroke="#94a3b8"/>' +
+        '<polyline fill="none" stroke="#0e7490" stroke-width="2.5" points="' + pt(A) + '"/><polyline fill="none" stroke="#c2410c" stroke-width="2.5" points="' + pt(G) + '"/>' +
+        '<text x="32" y="' + (H - 6) + '" font-size="10" fill="#5b6773">ปีที่ 0</text><text x="' + (W - 50) + '" y="' + (H - 6) + '" font-size="10" fill="#5b6773">ปีที่ ' + Y + '</text></svg>' +
+        '<div class="ssts"><div class="sst" style="border-left:4px solid #0e7490"><small>เลขคณิต (+' + a + ' คน/ปี)</small><b>' + Math.round(A[Y]).toLocaleString() + '</b></div><div class="sst" style="border-left:4px solid #c2410c"><small>เรขาคณิต (' + (g * 100).toFixed(1) + '%/ปี)</small><b>' + Math.round(G[Y]).toLocaleString() + '</b></div></div>' +
+        '<div class="w">⏱️ ที่อัตรา ' + (g * 100).toFixed(1) + '% ต่อปี ประชากรเพิ่มเป็น 2 เท่า (doubling time) ในราว <b>' + dt + ' ปี</b> <small class="muted">(กฎของ 70: 70 ÷ อัตราเพิ่มร้อยละ)</small></div>' +
+        '<div class="small muted">ตำรา น.1–3: เลขคณิต = เพิ่มด้วย<b>จำนวน</b>คงที่ • เรขาคณิต = เพิ่มด้วย<b>อัตรา</b>คงที่ต่อหน่วยเวลา • เส้นฟ้า = เลขคณิต เส้นส้ม = เรขาคณิต: ช่วงแรกอาจใกล้กัน แต่เรขาคณิตจะแซงและทิ้งห่างเพราะฐานใหญ่ขึ้นทุกปี</div>';
+    };
+    $$('input', el).forEach(function (i) { i.oninput = f; i.onchange = f; }); f();
+  },
+  natinc: function (el) {
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>เครื่องคิดอัตราเกิด อัตราตาย และอัตราเพิ่มตามธรรมชาติ</h3>' +
+      '<label>👥 ประชากรกลางปี <b class="bp"></b> คน<input type="range" class="rp" min="10000" max="200000" step="10000" value="50000"></label>' +
+      '<label>👶 ทารกเกิดมีชีพในปีนั้น <b class="bb"></b> คน<input type="range" class="rb" min="0" max="6000" step="50" value="550"></label>' +
+      '<label>⚰️ ผู้เสียชีวิตในปีนั้น <b class="bd"></b> คน<input type="range" class="rd" min="0" max="4000" step="50" value="150"></label><div class="o"></div>';
+    var f = function () {
+      var P = +$('.rp', el).value, B = +$('.rb', el).value, D = +$('.rd', el).value;
+      $('.bp', el).textContent = P.toLocaleString(); $('.bb', el).textContent = B.toLocaleString(); $('.bd', el).textContent = D.toLocaleString();
+      var cbr = B / P * 1000, cdr = D / P * 1000, rni = cbr - cdr, pct = rni / 10;
+      var st = Math.abs(rni) < 0.5 ? ['⚖️', 'การเพิ่มประชากรเป็นศูนย์ (zero population growth)', '#64748b'] : rni > 0 ? ['📈', 'ประชากรเพิ่มขึ้น (อัตราเกิด > อัตราตาย)', '#15803d'] : ['📉', 'ประชากรลดลง (อัตราตาย > อัตราเกิด) เช่น ญี่ปุ่น', '#b91c1c'];
+      var cmp = pct >= 2.5 ? 'สูงมาก ใกล้เคียงไนเจอร์และประเทศในแอฟริกาใต้สะฮารา' : pct >= 1.5 ? 'ค่อนข้างสูง แบบประเทศกำลังพัฒนา' : pct >= 0.5 ? 'ปานกลาง ใกล้ค่าเฉลี่ยโลก' : pct > -0.05 ? 'ต่ำ ใกล้คงที่ แบบไทยและประเทศพัฒนาแล้ว' : 'ติดลบ แบบญี่ปุ่นและหลายประเทศในยุโรป';
+      $('.o', el).innerHTML = '<div class="ssts"><div class="sst"><small>อัตราเกิดอย่างหยาบ (CBR)</small><b>' + cbr.toFixed(1) + ' ต่อพัน</b></div><div class="sst"><small>อัตราตายอย่างหยาบ (CDR)</small><b>' + cdr.toFixed(1) + ' ต่อพัน</b></div><div class="sst"><small>อัตราเพิ่มตามธรรมชาติ</small><b>' + rni.toFixed(1) + ' ต่อพัน = ' + pct.toFixed(2) + '%</b></div></div>' +
+        '<div class="w" style="border-left:5px solid ' + st[2] + '"><b>' + st[0] + ' ' + st[1] + '</b><div>ระดับ' + cmp + '</div>' + (pct > 0.05 ? '<div>⏱️ ถ้าคงอัตรานี้ไว้ ประชากรจะเพิ่มเป็น 2 เท่าในราว <b>' + Math.round(70 / pct) + ' ปี</b></div>' : '') + '</div>' +
+        '<div class="small muted">ตำรา น.5, 11, 16: อัตราเกิด = (เกิดมีชีพ ÷ ประชากรกลางปี) × 1,000 • อัตราตาย = (ตาย ÷ ประชากรกลางปี) × 1,000 • อัตราเพิ่มตามธรรมชาติ = อัตราเกิด − อัตราตาย (ไม่รวมการย้ายถิ่น) มักคิดเป็นร้อยละ</div>';
+    };
+    $$('input', el).forEach(function (i) { i.oninput = f; i.onchange = f; }); f();
+  },
   dmc: function (el) {
     var SC = {
       fl: ['🌊 น้ำท่วมลุ่มน้ำ', [['ทำแผนที่เสี่ยงน้ำท่วมและเส้นทางอพยพ', 0], ['สร้างคันกั้นน้ำก่อนฤดูฝน', 0], ['ซ้อมอพยพผู้สูงอายุและเด็ก', 0], ['ตั้งศูนย์อำนวยการเฉพาะกิจ', 1], ['ส่ง SMS/Cell Broadcast เตือนระดับน้ำ', 1], ['เรือกู้ภัยค้นหาผู้ติดค้าง', 1], ['ประเมินความเสียหาย ขอเบิกงบกลาง', 2], ['ฟื้นฟูบ้าน ถนน และจิตใจผู้ประสบภัย', 2], ['ประเมินความเสี่ยงต่อเนื่อง ปรับแผน', 2]]],
