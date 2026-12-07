@@ -364,6 +364,17 @@ function qFix(root) {
 function qStrip(t) { return String(t || '').replace(/\s*\[\[img:[^\]]+\]\]/g, ''); }
 try { new MutationObserver(function () { qFix(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 var SIMS = {
+  shrink: function (el) {
+    var E = [['1500–1840', '🐎⛵ รถเทียมม้าและเรือใบ', 10], ['1850–1930', '🚂🚢 รถจักรไอน้ำ (65) และเรือกลไฟ (36)', 36], ['1950s', '🛩️ เครื่องบินใบพัด', 350], ['1960s–', '✈️ เครื่องบินเจ็ต', 550]];
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>โลกเล็กลงเพราะเทคโนโลยีการขนส่ง</h3><label>🕰️ ยุค <b class="be"></b><input type="range" class="re" min="0" max="3" value="0"></label><div class="o"></div>';
+    var f = function () {
+      var i = +$('.re', el).value, e = E[i], d = 6000, h = d / e[2], r = 30 + (e[2] / 550) * 0, sz = 120 * Math.pow(10 / e[2], 0.35);
+      $('.be', el).textContent = e[0];
+      $('.o', el).innerHTML = '<div style="text-align:center;margin:8px 0"><div style="display:inline-block;width:' + sz.toFixed(0) + 'px;height:' + sz.toFixed(0) + 'px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7dd3fc,#0369a1);box-shadow:0 2px 6px #0003"></div></div>' +
+        '<div class="w"><b>' + e[1] + '</b><div>ความเร็วราว <b>' + e[2] + ' ไมล์/ชม.</b></div><div>ระยะทางราว 6,000 ไมล์ (ประมาณกรุงเทพฯ–ลอนดอน) ใช้เวลาราว <b>' + (h >= 48 ? (h / 24).toFixed(0) + ' วัน' : h.toFixed(0) + ' ชั่วโมง') + '</b> (ถ้าเดินทางต่อเนื่อง)</div></div><div class="small muted">ความเร็วตามภาพที่ 3.22 (Dicken, 2007) เพิ่มจาก 10 เป็น 500–600 ไมล์/ชม. กว่า 50 เท่า • ระยะเวลาเป็นค่าประมาณเพื่อเปรียบเทียบ • ขนาดลูกโลกแสดงว่าโลก \"เสมือนเล็กลง\"</div>';
+    };
+    $('.re', el).oninput = f; f();
+  },
   thunen: function (el) {
     var C = [['🥛 นม ผัก ผลไม้', 100, 8, '#16a34a'], ['🌾 ข้าวสาลี', 60, 3, '#ca8a04'], ['🐄 เลี้ยงสัตว์', 30, 1, '#a16207']];
     el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>แบบจำลองของฟอน เทอเนิน: ค่าเช่าทางเศรษฐกิจกับระยะทาง</h3><label>🚚 ค่าขนส่ง <b class="bt"></b><input type="range" class="rt" min="40" max="160" value="100"></label><label>📍 ระยะห่างจากเมือง <b class="bd"></b><input type="range" class="rd" min="0" max="40" value="5"></label><div class="o"></div>';
