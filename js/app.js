@@ -354,6 +354,24 @@ function zoom(src) {
 /* ---------------- sims ---------------- */
 function stat(l, v, c) { return '<div class="sst"><small>' + l + '</small><b style="color:' + (c || 'var(--brand)') + '">' + v + '</b></div>'; }
 var SIMS = {
+  malthus: function (el) {
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>มัลทัส vs โบสรัป: ประชากรกับอาหาร</h3>' +
+      '<label>🔁 จำนวนรอบเวลา (รอบละ 25 ปี) <b class="bn"></b><input type="range" class="rn" min="2" max="8" value="6"></label>' +
+      '<label>🌾 นวัตกรรมการเกษตร (ปฏิวัติเขียว) <b class="bt"></b><input type="range" class="rt" min="0" max="100" value="0"></label><div class="o"></div>';
+    var f = function () {
+      var n = +$('.rn', el).value, t = +$('.rt', el).value / 100, P = [], F = [], i, cross = -1;
+      $('.bn', el).textContent = n + ' รอบ (' + n * 25 + ' ปี)'; $('.bt', el).textContent = t === 0 ? 'ไม่มี (แบบมัลทัส)' : Math.round(t * 100) + '%';
+      for (i = 0; i <= n; i++) { P.push(Math.pow(2, i)); F.push(1 + i + t * (Math.pow(2.05, i) - 1 - i)); if (cross < 0 && P[i] > F[i]) cross = i; }
+      var mx = Math.max(P[n], F[n]), W = 320, H = 160, bw = (W - 40) / (n + 1) / 2 - 2, svg = '';
+      for (i = 0; i <= n; i++) { var x = 30 + i * (W - 40) / (n + 1), hp = P[i] / mx * (H - 35), hf = F[i] / mx * (H - 35);
+        svg += '<rect x="' + x.toFixed(1) + '" y="' + (H - 20 - hp).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hp.toFixed(1) + '" fill="#c2410c"/><rect x="' + (x + bw + 2).toFixed(1) + '" y="' + (H - 20 - hf).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hf.toFixed(1) + '" fill="#65a30d"/><text x="' + (x + bw).toFixed(1) + '" y="' + (H - 6) + '" font-size="9" text-anchor="middle" fill="#5b6773">' + i * 25 + '</text>'; }
+      var ok = F[n] >= P[n];
+      $('.o', el).innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:520px;background:#fff;border:1px solid var(--line);border-radius:12px"><text x="32" y="14" font-size="10" fill="#c2410c">■ ประชากร (เรขาคณิต 1-2-4-8…)</text><text x="190" y="14" font-size="10" fill="#65a30d">■ อาหาร</text>' + svg + '</svg>' +
+        '<div class="w" style="border-left:5px solid ' + (ok ? '#65a30d' : '#b91c1c') + '">' + (ok ? '✅ <b>อาหารพอเลี้ยงประชากร</b> — นวัตกรรมทำให้ผลผลิตเพิ่มทันประชากร = แนวคิด<b>โบสรัป</b> (แรงกดดันทางประชากรกระตุ้นนวัตกรรม) และหลักฐานที่<b>หักล้างมัลทัส</b>' : '⚠️ <b>อาหารไม่พอตั้งแต่ปีที่ ' + cross * 25 + '</b> — ตามมัลทัส จะเกิดการควบคุม<b>ทางบวก</b> (ทุพภิกขภัย สงคราม โรคภัย) เพิ่มอัตราตาย = population crash') + '</div>' +
+        '<div class="small muted">ตำรา น.28–29: มัลทัส (1798) ประชากรเพิ่มแบบเรขาคณิต 2-4-8-16 อาหารเพิ่มแบบเลขคณิต 1-2-3-4-5 • โบสรัป (1965) ความหนาแน่นของประชากรกระตุ้นการชลประทาน เมล็ดพันธุ์ดี การปลูกพืชแบบเข้ม • ตัวเลขเป็นแบบจำลองเชิงเปรียบเทียบ</div>';
+    };
+    $$('input', el).forEach(function (i) { i.oninput = f; i.onchange = f; }); f();
+  },
   dtm: function (el) {
     var S = [['ช่วงที่ 1 ประชากรเพิ่มสูงคงที่ (high stationary)', 'อัตราเกิดสูง (ไม่มีการวางแผนครอบครัว สตรีสถานภาพต่ำ ต้องการแรงงานเด็ก) อัตราตายสูงแต่ไม่คงที่ (โรคติดเชื้อ ทุพโภชนาการ ทุพภิกขภัย สงคราม) ประชากรค่อนข้างคงที่ บางปีหดตัว', 'ยุโรปตะวันตกก่อนปฏิวัติอุตสาหกรรม'],
       ['ช่วงที่ 2 ประชากรเริ่มขยายตัว (early expanding)', 'การแพทย์สมัยใหม่ทำให้อัตราตายลดลง โดยเฉพาะในเด็ก แต่อัตราเกิดยังสูง ประชากรเพิ่มอย่างรวดเร็ว', 'ประเทศด้อยพัฒนาหลายประเทศ เช่น ไนเจอร์ อัฟกานิสถาน'],
