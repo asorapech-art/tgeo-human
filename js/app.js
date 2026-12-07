@@ -364,6 +364,21 @@ function qFix(root) {
 function qStrip(t) { return String(t || '').replace(/\s*\[\[img:[^\]]+\]\]/g, ''); }
 try { new MutationObserver(function () { qFix(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 var SIMS = {
+  creative: function (el) {
+    var C = [
+      ['ลงมือทำพระพิมพ์ดินเผากับปราชญ์ท้องถิ่น', 2], ['ออกแบบลายผ้าบนกระดาษสาแล้วทำการ์ดเอง', 2], ['เทศกาลเชฟชุมชนใช้วัตถุดิบท้องถิ่น', 1], ['ตลาดย้อนยุค แต่งกายแบบไทยในงานเทศกาล', 1],
+      ['ตกแต่งสถานีขนส่งให้แสดงเอกลักษณ์เมือง', 0], ['เปลี่ยนตึกร้างเป็นบ้านศิลปิน ทางเดินชมสวนกาแฟรอบอ่างเก็บน้ำ', 0], ['เวิร์กชอปย้อมผ้าจากคำแสดกับชาวบ้าน', 2], ['การแสดงแสงสีเสียงประจำปีของท้องถิ่น', 1]
+    ];
+    var N = ['creative space', 'creative spectacle', 'creative experience'], D = ['สร้างพื้นที่/สภาพแวดล้อมให้เก๋ (chic) เท่ (cool) มีเอกลักษณ์', 'สร้างสิ่งพิเศษ งานเทศกาล การแสดง เหตุการณ์ในช่วงเวลาพิเศษ', 'นักท่องเที่ยว<b>ลงมือทำร่วมกับ</b>เจ้าของพื้นที่ เรียนรู้ เกิดความผูกพัน'];
+    var i = 0, sc = 0, done = false;
+    el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>creative tourism 3 แนวทาง (Richards and Wilson, 2006)</h3><div class="o"></div>';
+    var f = function (msg) {
+      if (i >= C.length) { $('.o', el).innerHTML = '<div class="w">ได้ <b>' + sc + '/' + C.length + '</b> 🎉<div class="small">' + N.map(function (n, k) { return '<div><b>' + n + '</b> — ' + D[k] + '</div>'; }).join('') + '</div></div><button class="btn btn-sm btn-ghost" data-r="1">เล่นใหม่</button>'; $('[data-r]', el).onclick = function () { i = 0; sc = 0; f(); }; return; }
+      $('.o', el).innerHTML = '<div class="small">สถานการณ์ ' + (i + 1) + '/' + C.length + '</div><div class="w"><b>' + C[i][0] + '</b></div><div class="chips">' + N.map(function (n, k) { return '<button class="btn btn-sm btn-ghost" data-k="' + k + '">' + n + '</button>'; }).join(' ') + '</div>' + (msg || '') + '<div class="small muted">ข้อสอบ 2568 ข้อ 100 และ 2569 ข้อ 113 ถามมิติ experience • 2567 ข้อ 100 ถาม spectacle • ตำรา น.274</div>';
+      $$('[data-k]', el).forEach(function (b) { b.onclick = function () { var k = +b.dataset.k, ok = k === C[i][1]; if (ok) sc++; var m = '<div class="small">' + (ok ? '✅ ถูก' : '❌ ตอบ ' + N[C[i][1]]) + ' — ' + D[C[i][1]] + '</div>'; i++; f(m); }; });
+    };
+    f();
+  },
   tourtype: function (el) {
     var F = [['n', '🌿 ใช้ทรัพยากรธรรมชาติเป็นจุดดึงดูดหลัก'], ['c', '🏛️ ใช้วัฒนธรรม/สิ่งที่มนุษย์สร้างเป็นจุดดึงดูดหลัก'], ['a', '🧗 มีความเสี่ยง ตื่นเต้น ต้องใช้ทักษะ'], ['e', '📚 มีการให้ความรู้ อนุรักษ์ ชุมชนมีส่วนร่วม'], ['f', '🌾 เรียนรู้วิถีเกษตร เพาะปลูก เก็บเกี่ยว แปรรูป'], ['m', '💼 ประชุม รางวัลพนักงาน สัมมนา แสดงสินค้า'], ['p', '🚌 แพ็กเกจทัวร์กลุ่มใหญ่ มาตรฐานเดียวกัน ไม่จำกัดจำนวน'], ['s', '🎯 ความสนใจเฉพาะ กลุ่มเล็ก ประสบการณ์แท้จริง']];
     var on = {};
