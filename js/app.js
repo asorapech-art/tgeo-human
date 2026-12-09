@@ -51,7 +51,7 @@ function afterAuth(r) {
 function logout() { call('logout', {}, true).finally(function () { TOKEN = null; ME = null; store('tgeoh_token', null); $('#who').innerHTML = ''; showLogin(); }); }
 
 /* ---------------- login ---------------- */
-var STRATA = '<svg class="strata" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C80 20 160 55 240 35 S360 25 400 38 V120 H0Z" fill="#c2410c"/><path d="M0 62 C90 48 170 78 260 60 S360 52 400 64 V120 H0Z" fill="#ea8a3a"/><path d="M0 84 C100 74 190 96 280 84 S370 78 400 86 V120 H0Z" fill="#f2c27b"/><path d="M0 102 C120 96 220 110 300 102 S380 98 400 104 V120 H0Z" fill="#7c2d12"/></svg>';
+var STRATA = '<svg class="strata" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C80 20 160 55 240 35 S360 25 400 38 V120 H0Z" fill="#a23b72"/><path d="M0 62 C90 48 170 78 260 60 S360 52 400 64 V120 H0Z" fill="#ea8a3a"/><path d="M0 84 C100 74 190 96 280 84 S370 78 400 86 V120 H0Z" fill="#f2c27b"/><path d="M0 102 C120 96 220 110 300 102 S380 98 400 104 V120 H0Z" fill="#7c2d12"/></svg>';
 var PROVINCES = 'กรุงเทพมหานคร,กระบี่,กาญจนบุรี,กาฬสินธุ์,กำแพงเพชร,ขอนแก่น,จันทบุรี,ฉะเชิงเทรา,ชลบุรี,ชัยนาท,ชัยภูมิ,ชุมพร,เชียงราย,เชียงใหม่,ตรัง,ตราด,ตาก,นครนายก,นครปฐม,นครพนม,นครราชสีมา,นครศรีธรรมราช,นครสวรรค์,นนทบุรี,นราธิวาส,น่าน,บึงกาฬ,บุรีรัมย์,ปทุมธานี,ประจวบคีรีขันธ์,ปราจีนบุรี,ปัตตานี,พระนครศรีอยุธยา,พะเยา,พังงา,พัทลุง,พิจิตร,พิษณุโลก,เพชรบุรี,เพชรบูรณ์,แพร่,ภูเก็ต,มหาสารคาม,มุกดาหาร,แม่ฮ่องสอน,ยโสธร,ยะลา,ร้อยเอ็ด,ระนอง,ระยอง,ราชบุรี,ลพบุรี,ลำปาง,ลำพูน,เลย,ศรีสะเกษ,สกลนคร,สงขลา,สตูล,สมุทรปราการ,สมุทรสงคราม,สมุทรสาคร,สระแก้ว,สระบุรี,สิงห์บุรี,สุโขทัย,สุพรรณบุรี,สุราษฎร์ธานี,สุรินทร์,หนองคาย,หนองบัวลำภู,อ่างทอง,อำนาจเจริญ,อุดรธานี,อุตรดิตถ์,อุทัยธานี,อุบลราชธานี'.split(',');
 function showLogin(tab) {
   var gopt = CFG.grades.map(function (g) { return '<option>' + esc(g) + '</option>'; }).join('');
@@ -193,7 +193,7 @@ function openUnit(code) {
     h += '<div class="lessonhead">ปิดหน่วย</div>' + row('post', 'แบบทดสอบหลังเรียน', 'สุ่ม ' + Math.min(CFG.testCount, u.test.length) + ' ข้อ • ผ่าน ' + CFG.passPercent + '% รับเกียรติบัตร สอบซ้ำได้');
     var task = u.task ? '<div class="st"><div class="ic">📎</div><div class="grow"><b>ใบงาน: ' + esc(u.task.title) + '</b><small>ส่งได้ตลอด ไม่บังคับต่อการปลดล็อก</small></div><button class="btn-ghost btn-sm" id="bTask">เปิด</button></div>' : '';
     var cert = p.cert ? '<div class="st done"><div class="ic">🏅</div><div class="grow"><b>เกียรติบัตรหน่วย ' + esc(code) + '</b><small>' + esc(p.cert) + '</small></div><button class="btn-earth btn-sm" id="bCert">ดู/พิมพ์</button></div>' : '';
-    render('<button class="btn-ghost btn-sm" id="bBack">← หน้าหลัก</button><div class="hero" style="margin-top:10px;background:linear-gradient(160deg,' + (u.color || '#0e5a6b') + ',#0a3f4c)"><div class="mitr" style="opacity:.85">หน่วย ' + esc(u.code) + ' • ตำราภูมิศาสตร์มนุษย์ สอวน. หน้า ' + esc(u.pages) + '</div><h1 style="font-size:28px">' + esc(u.icon || '') + ' ' + esc(u.title) + '</h1><p style="margin:0">🎯 ' + esc(u.goal) + '</p></div>' +
+    render('<button class="btn-ghost btn-sm" id="bBack">← หน้าหลัก</button><div class="hero" style="margin-top:10px;background:linear-gradient(160deg,var(--brand),var(--brand-dk))"><div class="mitr" style="opacity:.85">หน่วย ' + esc(u.code) + ' • ตำราภูมิศาสตร์มนุษย์ สอวน. หน้า ' + esc(u.pages) + '</div><h1 style="font-size:28px">' + esc(u.icon || '') + ' ' + esc(u.title) + '</h1><p style="margin:0">🎯 ' + esc(u.goal) + '</p></div>' +
       '<div class="card" style="margin-top:14px"><div class="steps">' + h + task + cert + '</div></div>');
     $('#bBack').onclick = goHome;
     $$('[data-st]').forEach(function (b) { b.onclick = function () { goStep(u, b.dataset.st); }; });
@@ -722,7 +722,7 @@ var SIMS = {
       var y = +$('.ry', el).value, p = 0, i;
       for (i = 0; i < pts.length - 1; i++) if (y >= pts[i][0] && y <= pts[i + 1][0]) p = pts[i][1] + (y - pts[i][0]) / (pts[i + 1][0] - pts[i][0]) * (pts[i + 1][1] - pts[i][1]);
       $('.by', el).textContent = y;
-      var c = p >= 28 ? ['🔴', 'สังคมสูงวัยระดับสุดยอด (super-aged society)', 'ผู้สูงวัย 60+ ตั้งแต่ร้อยละ 28 (ภาพที่ 1.42 คาดว่าไทยถึงราว พ.ศ. 2574)', '#7f1d1d'] : p >= 20 ? ['🟠', 'สังคมสูงวัยอย่างสมบูรณ์ (complete aged society)', 'ผู้สูงวัย 60+ ตั้งแต่ร้อยละ 20 ของประชากร (ตำรา น.42)', '#c2410c'] : p >= 10 ? ['🟡', 'สังคมสูงวัย (aging society)', 'ผู้สูงวัย 60+ ตั้งแต่ร้อยละ 10 ของประชากร (ตำรา น.42)', '#ca8a04'] : ['🟢', 'ยังไม่เป็นสังคมสูงวัย', 'ผู้สูงวัย 60+ ต่ำกว่าร้อยละ 10', '#15803d'];
+      var c = p >= 28 ? ['🔴', 'สังคมสูงวัยระดับสุดยอด (super-aged society)', 'ผู้สูงวัย 60+ ตั้งแต่ร้อยละ 28 (ภาพที่ 1.42 คาดว่าไทยถึงราว พ.ศ. 2574)', '#7f1d1d'] : p >= 20 ? ['🟠', 'สังคมสูงวัยอย่างสมบูรณ์ (complete aged society)', 'ผู้สูงวัย 60+ ตั้งแต่ร้อยละ 20 ของประชากร (ตำรา น.42)', '#a23b72'] : p >= 10 ? ['🟡', 'สังคมสูงวัย (aging society)', 'ผู้สูงวัย 60+ ตั้งแต่ร้อยละ 10 ของประชากร (ตำรา น.42)', '#ca8a04'] : ['🟢', 'ยังไม่เป็นสังคมสูงวัย', 'ผู้สูงวัย 60+ ต่ำกว่าร้อยละ 10', '#15803d'];
       var dots = ''; for (i = 0; i < 100; i++) dots += '<span style="display:inline-block;width:10%;text-align:center;font-size:15px">' + (i < Math.round(p) ? '👴' : '🧑') + '</span>';
       $('.o', el).innerHTML = '<div class="w" style="border-left:5px solid ' + c[3] + '"><b>' + c[0] + ' ' + c[1] + '</b><div>ผู้สูงวัย 60 ปีขึ้นไปราว <b>ร้อยละ ' + p.toFixed(0) + '</b> — ' + c[2] + '</div></div><div style="line-height:1.3;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px">' + dots + '</div>' +
         '<div class="small muted">คน 100 คนในประเทศ: 👴 = อายุ 60 ปีขึ้นไป • ค่าระหว่างปีประมาณจากภาพที่ 1.42 (สสส. 2561: 2548 = 10%, 2564 = 20%, 2574 = 28%) • เกณฑ์ร้อยละ 28 (super-aged) มาจากภาพที่ 1.42 ไม่อยู่ในเนื้อความตำรา</div>';
@@ -739,9 +739,9 @@ var SIMS = {
       for (i = 0; i <= n; i++) { P.push(Math.pow(2, i)); F.push(1 + i + t * (Math.pow(2.05, i) - 1 - i)); if (cross < 0 && P[i] > F[i]) cross = i; }
       var mx = Math.max(P[n], F[n]), W = 320, H = 160, bw = (W - 40) / (n + 1) / 2 - 2, svg = '';
       for (i = 0; i <= n; i++) { var x = 30 + i * (W - 40) / (n + 1), hp = P[i] / mx * (H - 35), hf = F[i] / mx * (H - 35);
-        svg += '<rect x="' + x.toFixed(1) + '" y="' + (H - 20 - hp).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hp.toFixed(1) + '" fill="#c2410c"/><rect x="' + (x + bw + 2).toFixed(1) + '" y="' + (H - 20 - hf).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hf.toFixed(1) + '" fill="#65a30d"/><text x="' + (x + bw).toFixed(1) + '" y="' + (H - 6) + '" font-size="9" text-anchor="middle" fill="#5b6773">' + i * 25 + '</text>'; }
+        svg += '<rect x="' + x.toFixed(1) + '" y="' + (H - 20 - hp).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hp.toFixed(1) + '" fill="#a23b72"/><rect x="' + (x + bw + 2).toFixed(1) + '" y="' + (H - 20 - hf).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hf.toFixed(1) + '" fill="#65a30d"/><text x="' + (x + bw).toFixed(1) + '" y="' + (H - 6) + '" font-size="9" text-anchor="middle" fill="#5b6773">' + i * 25 + '</text>'; }
       var ok = F[n] >= P[n];
-      $('.o', el).innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:520px;background:#fff;border:1px solid var(--line);border-radius:12px"><text x="32" y="14" font-size="10" fill="#c2410c">■ ประชากร (เรขาคณิต 1-2-4-8…)</text><text x="190" y="14" font-size="10" fill="#65a30d">■ อาหาร</text>' + svg + '</svg>' +
+      $('.o', el).innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:520px;background:#fff;border:1px solid var(--line);border-radius:12px"><text x="32" y="14" font-size="10" fill="#a23b72">■ ประชากร (เรขาคณิต 1-2-4-8…)</text><text x="190" y="14" font-size="10" fill="#65a30d">■ อาหาร</text>' + svg + '</svg>' +
         '<div class="w" style="border-left:5px solid ' + (ok ? '#65a30d' : '#b91c1c') + '">' + (ok ? '✅ <b>อาหารพอเลี้ยงประชากร</b> — นวัตกรรมทำให้ผลผลิตเพิ่มทันประชากร = แนวคิด<b>โบสรัป</b> (แรงกดดันทางประชากรกระตุ้นนวัตกรรม) และหลักฐานที่<b>หักล้างมัลทัส</b>' : '⚠️ <b>อาหารไม่พอตั้งแต่ปีที่ ' + cross * 25 + '</b> — ตามมัลทัส จะเกิดการควบคุม<b>ทางบวก</b> (ทุพภิกขภัย สงคราม โรคภัย) เพิ่มอัตราตาย = population crash') + '</div>' +
         '<div class="small muted">ตำรา น.28–29: มัลทัส (1798) ประชากรเพิ่มแบบเรขาคณิต 2-4-8-16 อาหารเพิ่มแบบเลขคณิต 1-2-3-4-5 • โบสรัป (1965) ความหนาแน่นของประชากรกระตุ้นการชลประทาน เมล็ดพันธุ์ดี การปลูกพืชแบบเข้ม • ตัวเลขเป็นแบบจำลองเชิงเปรียบเทียบ</div>';
     };
@@ -763,9 +763,9 @@ var SIMS = {
       var b = br(x), d = dr(x), gap = b - d;
       $('.o', el).innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:540px;background:#fff;border:1px solid var(--line);border-radius:12px">' +
         [20, 45, 70, 85].map(function (v) { return '<line x1="' + (10 + v * 3) + '" y1="5" x2="' + (10 + v * 3) + '" y2="' + (H - 15) + '" stroke="#e2e8f0" stroke-dasharray="3 3"/>'; }).join('') +
-        '<polyline fill="none" stroke="#c2410c" stroke-width="2.5" points="' + pts(br) + '"/><polyline fill="none" stroke="#0e7490" stroke-width="2.5" points="' + pts(dr) + '"/>' +
+        '<polyline fill="none" stroke="#a23b72" stroke-width="2.5" points="' + pts(br) + '"/><polyline fill="none" stroke="#0e7490" stroke-width="2.5" points="' + pts(dr) + '"/>' +
         '<line x1="' + (10 + x * 3) + '" y1="5" x2="' + (10 + x * 3) + '" y2="' + (H - 15) + '" stroke="#111" stroke-width="2"/>' +
-        '<text x="236" y="18" font-size="10" fill="#c2410c">━ อัตราเกิด</text><text x="236" y="31" font-size="10" fill="#0e7490">━ อัตราตาย</text>' +
+        '<text x="236" y="18" font-size="10" fill="#a23b72">━ อัตราเกิด</text><text x="236" y="31" font-size="10" fill="#0e7490">━ อัตราตาย</text>' +
         [1, 2, 3, 4, 5].map(function (n, i) { return '<text x="' + (10 + [8, 32, 57, 77, 92][i] * 3) + '" y="' + (H - 3) + '" font-size="10" fill="#5b6773" text-anchor="middle">' + n + '</text>'; }).join('') + '</svg>' +
         '<div class="w"><b>' + S[st][0] + '</b><div>' + S[st][1] + '</div><div class="small muted">ตัวอย่าง: ' + S[st][2] + '</div>' +
         '<div style="margin-top:6px">อัตราเกิด ≈ ' + Math.round(b) + ' • อัตราตาย ≈ ' + Math.round(d) + ' ต่อพัน → ' + (gap > 15 ? '📈 เพิ่มเร็วมาก' : gap > 5 ? '↗️ เพิ่มต่อเนื่อง' : gap > -0.5 ? '⚖️ เกือบคงที่' : '📉 ลดลง') + '</div></div>' +
@@ -788,7 +788,7 @@ var SIMS = {
       for (k = 0; k < 17; k++) { var v = 0; for (a = k * 5; a < (k === 16 ? 100 : k * 5 + 5); a++) v += Math.exp(-r * a) * s(a + 0.5); G.push(v); tot += v; }
       G = G.map(function (v) { return v / tot * 100; });
       var young = G.slice(0, 3).reduce(function (x, y) { return x + y; }, 0), old = G.slice(13).reduce(function (x, y) { return x + y; }, 0), work = 100 - young - old;
-      var shape = young > 33 ? ['ขยายตัว (expansive)', 'ฐานกว้าง ยอดแคบ เด็กมาก TFR สูง อายุคาดเฉลี่ยต่ำ เช่น อัฟกานิสถาน ไนเจอร์ ซาเฮล', '#c2410c'] : G[0] < G[6] * 0.9 ? ['กิ่ว/หดตัว (constrictive)', 'ฐานกิ่วเข้า เด็กเกิดน้อยลง ผู้สูงวัยเพิ่ม เช่น อิตาลี ญี่ปุ่น ไทย ค.ศ. 2050', '#7c3aed'] : ['คงที่ (stationary)', 'สัดส่วนใกล้เคียงกันเกือบทุกกลุ่มอายุ เช่น ออสเตรเลีย', '#0e7490'];
+      var shape = young > 33 ? ['ขยายตัว (expansive)', 'ฐานกว้าง ยอดแคบ เด็กมาก TFR สูง อายุคาดเฉลี่ยต่ำ เช่น อัฟกานิสถาน ไนเจอร์ ซาเฮล', '#a23b72'] : G[0] < G[6] * 0.9 ? ['กิ่ว/หดตัว (constrictive)', 'ฐานกิ่วเข้า เด็กเกิดน้อยลง ผู้สูงวัยเพิ่ม เช่น อิตาลี ญี่ปุ่น ไทย ค.ศ. 2050', '#7c3aed'] : ['คงที่ (stationary)', 'สัดส่วนใกล้เคียงกันเกือบทุกกลุ่มอายุ เช่น ออสเตรเลีย', '#0e7490'];
       var mx = Math.max.apply(null, G), W = 320, rowH = 9, H = 17 * rowH + 20, cx = W / 2, svg = '';
       G.forEach(function (v, i) { var y = H - 18 - (i + 1) * rowH, w = v / mx * (cx - 40), fm = i >= 13 ? 1.12 : 1, m = i >= 13 ? 0.88 : 1;
         svg += '<rect x="' + (cx - 16 - w * m).toFixed(1) + '" y="' + y + '" width="' + (w * m).toFixed(1) + '" height="' + (rowH - 1) + '" fill="#3b82f6"/><rect x="' + (cx + 16) + '" y="' + y + '" width="' + (w * fm).toFixed(1) + '" height="' + (rowH - 1) + '" fill="#f472b6"/>';
@@ -814,9 +814,9 @@ var SIMS = {
       var mx = Math.max(A[Y], G[Y]), W = 320, H = 170, pt = function (arr) { return arr.map(function (v, k) { return (30 + k * (W - 40) / Y).toFixed(1) + ',' + (H - 20 - v / mx * (H - 35)).toFixed(1); }).join(' '); };
       var dt = Math.round(70 / (g * 100));
       $('.o', el).innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:520px;background:#fff;border-radius:12px;border:1px solid var(--line)"><line x1="30" y1="' + (H - 20) + '" x2="' + (W - 10) + '" y2="' + (H - 20) + '" stroke="#94a3b8"/><line x1="30" y1="10" x2="30" y2="' + (H - 20) + '" stroke="#94a3b8"/>' +
-        '<polyline fill="none" stroke="#0e7490" stroke-width="2.5" points="' + pt(A) + '"/><polyline fill="none" stroke="#c2410c" stroke-width="2.5" points="' + pt(G) + '"/>' +
+        '<polyline fill="none" stroke="#0e7490" stroke-width="2.5" points="' + pt(A) + '"/><polyline fill="none" stroke="#a23b72" stroke-width="2.5" points="' + pt(G) + '"/>' +
         '<text x="32" y="' + (H - 6) + '" font-size="10" fill="#5b6773">ปีที่ 0</text><text x="' + (W - 50) + '" y="' + (H - 6) + '" font-size="10" fill="#5b6773">ปีที่ ' + Y + '</text></svg>' +
-        '<div class="ssts"><div class="sst" style="border-left:4px solid #0e7490"><small>เลขคณิต (+' + a + ' คน/ปี)</small><b>' + Math.round(A[Y]).toLocaleString() + '</b></div><div class="sst" style="border-left:4px solid #c2410c"><small>เรขาคณิต (' + (g * 100).toFixed(1) + '%/ปี)</small><b>' + Math.round(G[Y]).toLocaleString() + '</b></div></div>' +
+        '<div class="ssts"><div class="sst" style="border-left:4px solid #0e7490"><small>เลขคณิต (+' + a + ' คน/ปี)</small><b>' + Math.round(A[Y]).toLocaleString() + '</b></div><div class="sst" style="border-left:4px solid #a23b72"><small>เรขาคณิต (' + (g * 100).toFixed(1) + '%/ปี)</small><b>' + Math.round(G[Y]).toLocaleString() + '</b></div></div>' +
         '<div class="w">⏱️ ที่อัตรา ' + (g * 100).toFixed(1) + '% ต่อปี ประชากรเพิ่มเป็น 2 เท่า (doubling time) ในราว <b>' + dt + ' ปี</b> <small class="muted">(กฎของ 70: 70 ÷ อัตราเพิ่มร้อยละ)</small></div>' +
         '<div class="small muted">ตำรา น.1–3: เลขคณิต = เพิ่มด้วย<b>จำนวน</b>คงที่ • เรขาคณิต = เพิ่มด้วย<b>อัตรา</b>คงที่ต่อหน่วยเวลา • เส้นฟ้า = เลขคณิต เส้นส้ม = เรขาคณิต: ช่วงแรกอาจใกล้กัน แต่เรขาคณิตจะแซงและทิ้งห่างเพราะฐานใหญ่ขึ้นทุกปี</div>';
     };
@@ -1143,7 +1143,7 @@ var SIMS = {
     el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>สามเหลี่ยมเนื้อดิน (ภาพที่ 2.6)</h3>' +
       '<svg viewBox="0 0 300 270" style="width:100%;max-width:420px;display:block;margin:auto"><polygon points="' + X(100, 0) + ',' + Y(0) + ' ' + X(0, 0) + ',' + Y(0) + ' ' + X(0, 100) + ',' + Y(100) + '" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>' + g +
       '<text x="' + X(0, 100) + '" y="15" font-size="11" text-anchor="middle" fill="#92400e">ดินเหนียว 100%</text><text x="12" y="262" font-size="11" fill="#92400e">ทราย 100%</text><text x="288" y="262" font-size="11" text-anchor="end" fill="#92400e">ทรายแป้ง 100%</text>' +
-      '<circle id="tp" r="6" fill="#c2410c" stroke="#fff" stroke-width="2"/></svg>' +
+      '<circle id="tp" r="6" fill="#a23b72" stroke="#fff" stroke-width="2"/></svg>' +
       '<label>🟡 ทราย (sand) <b id="tsa"></b>%<input type="range" id="sa" min="0" max="100" value="40"></label>' +
       '<label>🟤 ดินเหนียว (clay) <b id="tcl"></b>%<input type="range" id="cl" min="0" max="100" value="20"></label><div class="o"></div>';
     var rs = $('#sa', el), rc = $('#cl', el), f = function (src) {
@@ -1158,7 +1158,7 @@ var SIMS = {
   },
   yield: function (el) {
     el.innerHTML = '<span class="wtag">🧪 จำลอง</span><h3>บ่อปลาชุมชน: ใช้แค่ “ดอกเบี้ย” หรือกิน “เงินต้น”?</h3>' +
-      '<svg viewBox="0 0 300 130" style="width:100%;background:#f0f9ff;border-radius:12px"><line x1="30" y1="110" x2="295" y2="110" stroke="#94a3b8"/><line x1="30" y1="10" x2="30" y2="110" stroke="#94a3b8"/><text x="2" y="14" font-size="8" fill="#64748b">100</text><text x="8" y="112" font-size="8" fill="#64748b">0</text><text x="250" y="124" font-size="8" fill="#64748b">30 ปี</text><polyline id="yl" fill="none" stroke="#0e5a6b" stroke-width="2.5"/><polyline id="yh" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4 3"/></svg>' +
+      '<svg viewBox="0 0 300 130" style="width:100%;background:#f0f9ff;border-radius:12px"><line x1="30" y1="110" x2="295" y2="110" stroke="#94a3b8"/><line x1="30" y1="10" x2="30" y2="110" stroke="#94a3b8"/><text x="2" y="14" font-size="8" fill="#64748b">100</text><text x="8" y="112" font-size="8" fill="#64748b">0</text><text x="250" y="124" font-size="8" fill="#64748b">30 ปี</text><polyline id="yl" fill="none" stroke="#c0577e" stroke-width="2.5"/><polyline id="yh" fill="none" stroke="#a23b72" stroke-width="1.5" stroke-dasharray="4 3"/></svg>' +
       '<div class="small muted">เส้นทึบ = ปริมาณปลาในบ่อ (ตัน) • เส้นประ = ปริมาณที่จับได้จริงต่อปี</div>' +
       '<label>🎣 จับปลาต่อปี <b id="yq"></b> ตัน<input type="range" id="q" min="0" max="25" step="1" value="8"></label>' +
       '<div class="wtabs" id="ym"><button class="btn-ghost btn-sm" data-v="rule">📜 มีกติกาชุมชน (common property)</button><button class="btn-ghost btn-sm" data-v="open">🚣 ใครก็จับได้ เรือเพิ่มปีละ 10% (open access)</button></div><div class="o"></div>';
@@ -1249,7 +1249,7 @@ var SIMS = {
   },
   depth: function (el) {
     var L = [[0, 70, 'เปลือกโลก (crust)', '#7c2d12', 'ของแข็ง • เปลือกทวีป 10–60 กม. (ไซอัล) / เปลือกสมุทร 6–10 กม. (ไซมา) • อยู่เหนือแนวโมโฮ'],
-      [70, 260, 'ฐานธรณีภาค (asthenosphere)', '#c2410c', 'เนื้อโลกส่วนบนที่หินหลอมบางส่วน อ่อนตัวแบบพลาสติก แผ่นธรณีภาคลอยอยู่บนชั้นนี้'],
+      [70, 260, 'ฐานธรณีภาค (asthenosphere)', '#a23b72', 'เนื้อโลกส่วนบนที่หินหลอมบางส่วน อ่อนตัวแบบพลาสติก แผ่นธรณีภาคลอยอยู่บนชั้นนี้'],
       [260, 2900, 'เนื้อโลก (mantle)', '#ea580c', 'ส่วนใหญ่เป็นของแข็ง Mg + Fe • ส่วนล่างเป็นออกไซด์และซิลิเกต'],
       [2900, 5100, 'แก่นโลกชั้นนอก (outer core)', '#ca8a04', 'ของเหลว • โลหะผสมเหล็ก–นิกเกิล–โคบอลต์'],
       [5100, 6378, 'แก่นโลกชั้นใน (inner core)', '#a16207', 'ของแข็งเพราะความดันสูงมาก • ร้อนราว 4,000°C']];
@@ -1799,7 +1799,7 @@ function teacherUnit(u, show) {
     if (g.type === 'match') return g.pairs.map(function (it) { return '<li>' + esc(it[0]) + ' ↔ <b>' + esc(it[1]) + '</b></li>'; }).join('');
     if (g.type === 'sort') return g.items.map(function (it) { return '<li>' + esc(it[0]) + ' → <b>' + esc(g.cats[it[1]]) + '</b></li>'; }).join('');
     return '<li class="muted">เกมระบุชนิดหิน (สุ่มจากภาพ)</li>'; };
-  var h = '<button class="btn-ghost btn-sm" id="bBack">← งานรายหน่วย</button><div class="hero" style="margin-top:10px;background:linear-gradient(160deg,' + (u.color || '#0e5a6b') + ',#0a3f4c)"><div class="mitr" style="opacity:.85">👁 มุมมองครู • หน่วย ' + esc(u.code) + ' • ตำราหน้า ' + esc(u.pages) + '</div><h1 style="font-size:26px">' + esc(u.icon || '') + ' ' + esc(u.title) + '</h1><p style="margin:0">🎯 ' + esc(u.goal) + '</p></div>' +
+  var h = '<button class="btn-ghost btn-sm" id="bBack">← งานรายหน่วย</button><div class="hero" style="margin-top:10px;background:linear-gradient(160deg,var(--brand),var(--brand-dk))"><div class="mitr" style="opacity:.85">👁 มุมมองครู • หน่วย ' + esc(u.code) + ' • ตำราหน้า ' + esc(u.pages) + '</div><h1 style="font-size:26px">' + esc(u.icon || '') + ' ' + esc(u.title) + '</h1><p style="margin:0">🎯 ' + esc(u.goal) + '</p></div>' +
     '<div class="card" style="margin-top:14px"><div class="steps">';
   u.lessons.forEach(function (l, i) {
     h += '<div class="lessonhead">บทเรียน ' + u.code + '.' + (i + 1) + ' ' + esc(l.title) + '</div>' +
